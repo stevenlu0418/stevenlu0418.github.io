@@ -421,4 +421,28 @@ document.querySelectorAll(".vimeo-facade").forEach(btn=>{
   },{once:true});
 });
 
+/* ---------- v10: liquid orb reacts to cursor; cracked-glass flash ---------- */
+const orb = document.querySelector(".orb");
+if(orb && fine && !reduced){
+  const heroEl = document.querySelector(".hero");
+  heroEl.addEventListener("mousemove",e=>{
+    const r = orb.getBoundingClientRect();
+    const dx = e.clientX-(r.left+r.width/2), dy = e.clientY-(r.top+r.height/2);
+    const dist = Math.hypot(dx,dy);
+    const pull = Math.max(0, 1-dist/520);
+    orb.style.transform = `translate(${dx*pull*.22}px,${dy*pull*.22}px) scale(${1+pull*.16},${1-pull*.07})`;
+  });
+  heroEl.addEventListener("mouseleave",()=>{ orb.style.transform=""; });
+}
+const heroFig = document.querySelector(".hero-figure");
+if(heroFig && !reduced){
+  setInterval(()=>{
+    if(document.hidden) return;
+    const r = heroFig.getBoundingClientRect();
+    if(r.bottom < 0 || r.top > innerHeight) return;
+    heroFig.classList.add("cracked");
+    setTimeout(()=>heroFig.classList.remove("cracked"), 420);
+  }, 8000);
+}
+
 })();
