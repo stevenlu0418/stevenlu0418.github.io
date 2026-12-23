@@ -116,6 +116,18 @@ section{padding:clamp(70px,10vw,140px) clamp(20px,5vw,72px)}
 .case-products{display:flex;gap:14px;margin-top:28px}
 .case-products img{width:104px;height:104px;object-fit:cover;border-radius:14px;transition:transform .5s cubic-bezier(.22,1,.36,1)}
 .case-products img:hover{transform:translateY(-8px) rotate(-2deg)}
+/* brand film — cinema */
+.case-film{grid-template-columns:1fr;gap:clamp(24px,4vw,48px)}
+.film-head{max-width:880px}
+.film-frame{position:relative;border-radius:20px;overflow:hidden;background:#000;border:1px solid var(--line);box-shadow:0 40px 90px rgba(0,0,0,.45)}
+.film-frame video{width:100%;aspect-ratio:16/9;display:block;background:#000}
+.film-play{position:absolute;inset:0;width:100%;border:0;cursor:pointer;background:linear-gradient(180deg,rgba(12,16,38,.12),rgba(12,16,38,.55));color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;font:700 14px var(--grotesk);letter-spacing:.18em;text-transform:uppercase;transition:opacity .45s}
+.film-play-ring{width:96px;height:96px;border-radius:50%;background:var(--lav);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:30px;padding-left:6px;transition:transform .4s cubic-bezier(.22,1,.36,1),background .3s;animation:pulse 2.4s infinite}
+.film-play:hover .film-play-ring{transform:scale(1.12);background:var(--lav-pale)}
+.film-frame.playing .film-play{opacity:0;pointer-events:none}
+.film-frame .case-tag{pointer-events:none;transition:opacity .45s}
+.film-frame.playing .case-tag{opacity:0}
+@media(max-width:640px){.film-play-ring{width:72px;height:72px;font-size:23px}}
 /* IG phones */
 .ig-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .phone{border:1px solid var(--line);border-radius:26px;padding:8px;background:var(--bg2);transition:transform .5s cubic-bezier(.22,1,.36,1)}
@@ -123,6 +135,8 @@ section{padding:clamp(70px,10vw,140px) clamp(20px,5vw,72px)}
 .phone:hover{transform:translateY(-6px) rotate(-1deg)}
 .phone:nth-child(odd):hover{transform:translateY(14px) rotate(1deg)}
 .phone img{border-radius:19px;aspect-ratio:1/1;object-fit:cover;width:100%;display:block}
+.phone video{border-radius:19px;aspect-ratio:9/16;object-fit:cover;width:100%;display:block;background:#000}
+.ig-grid{align-items:start}
 .phone figcaption{font:500 11px var(--grotesk);color:var(--muted);padding:9px 4px 4px;letter-spacing:.04em}
 @media(max-width:1100px){.ig-grid{grid-template-columns:repeat(2,1fr)}}
 /* dark big-number case */

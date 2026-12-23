@@ -16,6 +16,11 @@ const dict = {
     num3:"arbetsspråk — mandarin modersmål, svenska & engelska flytande",
     num4:"det svenska heritage-varumärke jag marknadsför idag: Plantamed, Slätviken",
     workTitle:"Utvalt arbete",workSub:"Riktiga varumärken, riktiga kanaler, siffror jag kan peka på.",
+    filmKick:"Varumärkesfilm · Koncept, produktion & klippning",
+    filmTitle:"Plantamed — varumärkesfilmen. En barndom i skogen, ett laboratorium, ett namn föds.",
+    filmBody:"102 sekunder varumärkesberättande som jag gjort för Plantamed: från en flicka som läser i den svenska skogen till laboratoriet i Slätviken där namnet skissades fram, med avslutning på vetefälten. Tryck på play — ljud på.",
+    filmPlay:"Spela filmen · 1:42",filmCap:"Plantameds varumärkesfilm · koncept, produktion & klippning av mig",
+    igXmasCap:"Julreel · ”God jul” från Gamla Stan",
     expTitle:"Erfarenhet",expSub:"Marknadsföring först — med butiksgolv och färjedäck däremellan. Det märks i texterna.",
     skillTitle:"Verktygslåda",sk1:"Design & video",sk2:"Webb & e-handel",sk3:"Tillväxt & data",sk4:"Språk",
     aboutBig:"Bas i Stockholm. Jag koordinerar partners i Sverige och Kina, skriver produktsidan på tre språk, filmar videon och kollar siffrorna efteråt.",
@@ -33,6 +38,11 @@ const dict = {
     num3:"种工作语言 — 中文母语，瑞典语与英语流利",
     num4:"我现在负责的瑞典老品牌：Plantamed，创立于 Slätviken",
     workTitle:"精选作品",workSub:"真实品牌、真实渠道、拿得出手的数字。",
+    filmKick:"品牌片 · 创意、制作与剪辑",
+    filmTitle:"Plantamed 品牌片 — 森林里的童年、一间实验室、一个名字的诞生。",
+    filmBody:"我为 Plantamed 做的 102 秒品牌故事：从在瑞典森林里读书的女孩，到 Slätviken 实验室里一笔笔勾勒出品牌名，最后落在麦田。点播放，记得开声音。",
+    filmPlay:"播放品牌片 · 1:42",filmCap:"Plantamed 品牌片 · 创意、制作、剪辑均由我完成",
+    igXmasCap:"圣诞 Reel · 来自老城的 “God jul”",
     expTitle:"经历",expSub:"以营销为主线，中间穿插零售与邮轮一线。文案里看得出来。",
     skillTitle:"工具箱",sk1:"设计与视频",sk2:"网站与电商",sk3:"增长与数据",sk4:"语言",
     aboutBig:"常驻斯德哥尔摩。我协调瑞典与中国的合作伙伴，用三种语言写产品页，拍视频，事后复盘数据。",
@@ -201,7 +211,7 @@ if(fine && !reduced){
     cur.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`;
     requestAnimationFrame(follow);
   })();
-  document.querySelectorAll(".case-media,.ig-grid,.poster-strip,.case-media-stack,.contact-mail").forEach(el=>{
+  document.querySelectorAll(".case-media,.ig-grid,.poster-strip,.case-media-stack,.contact-mail,.film-frame").forEach(el=>{
     el.addEventListener("mouseenter",()=>cur.classList.add("grow"));
     el.addEventListener("mouseleave",()=>cur.classList.remove("grow"));
   });
@@ -221,5 +231,29 @@ if(fine && !reduced){
       gsap.to(".hero-name",{x:dx*-14,duration:.9,ease:"power3.out"});
     });
   }
+}
+
+/* ---------- video: brand film + reels ---------- */
+const film = document.getElementById("brandFilm");
+const filmFrame = document.querySelector(".film-frame");
+const filmPlay = document.getElementById("filmPlay");
+if(film && filmFrame && filmPlay){
+  filmPlay.addEventListener("click",()=>{ film.play(); });
+  film.addEventListener("play",()=>filmFrame.classList.add("playing"));
+  film.addEventListener("pause",()=>{ if(film.currentTime>0 && !film.ended) filmFrame.classList.remove("playing"); });
+  film.addEventListener("ended",()=>filmFrame.classList.remove("playing"));
+}
+/* reels: muted loop only while on screen (saves data, keeps motion alive) */
+const reels = document.querySelectorAll("video.reel");
+if(reels.length && !reduced){
+  const rio = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){ en.target.play().catch(()=>{}); }
+      else{ en.target.pause(); }
+    });
+  },{threshold:.35});
+  reels.forEach(v=>rio.observe(v));
+}else{
+  reels.forEach(v=>{ v.controls = true; });
 }
 })();
