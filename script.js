@@ -130,8 +130,19 @@ document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",
 const pre = document.querySelector(".preloader");
 function heroIntro(){
   if(!hasGsap || reduced){ document.body.classList.add("no-anim"); return; }
-  gsap.to(".hero .reveal",{opacity:1,y:0,duration:1.1,stagger:.12,ease:"power4.out"});
+  gsap.to(".hero .reveal",{opacity:1,y:0,duration:1.1,stagger:.12,ease:"power4.out",
+    onComplete:()=>gsap.set(".hero .reveal",{clearProps:"opacity,transform"})});
 }
+/* safety net: if rAF is throttled or the main thread is saturated
+   (per-frame head keying), the intro tween can stall at low opacity
+   and leave the hero copy unreadable — force the end state */
+setTimeout(()=>{
+  document.querySelectorAll(".hero .reveal").forEach(el=>{
+    el.style.opacity = "1"; el.style.transform = "none";
+  });
+  const p = document.querySelector(".preloader");
+  if(p) p.remove();
+}, 3500);
 if(pre && !reduced && hasGsap){
   const nameEl = pre.querySelector(".pre-name");
   nameEl.innerHTML = nameEl.textContent.split("").map(c=>`<span class="ch">${c===" "?"&nbsp;":c}</span>`).join("");
