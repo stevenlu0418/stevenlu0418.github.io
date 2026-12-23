@@ -222,11 +222,112 @@ if(fine && !reduced){
   if(hero && photo && hasGsap){
     hero.addEventListener("mousemove",e=>{
       const dx=(e.clientX/innerWidth-.5), dy=(e.clientY/innerHeight-.5);
-      gsap.to(photo,{x:dx*18,y:dy*10,rotate:dx*1.1,duration:.9,ease:"power3.out"});
+      gsap.to(photo,{x:dx*6,y:dy*4,rotate:dx*.3,duration:.9,ease:"power3.out"});
       gsap.to(".hero-name",{x:dx*-14,duration:.9,ease:"power3.out"});
     });
   }
 }
+
+/* ---------- hero head-turn: green-screen video keyed onto the page ----------
+   Same idea as Kevin Obeid's matte portrait, but the matte is computed
+   per frame: alpha from green dominance (feathered), despill, and
+   semi-transparent edge pixels pulled toward grey so no green fringe.
+   Static cutout stays as poster / fallback (reduced motion, save-data,
+   load failure, or a device too slow to key frames in real time). */
+(function(){
+  const fig = document.querySelector(".hero-figure");
+  const vid = fig && fig.querySelector(".hero-head-src");
+  const cvs = fig && fig.querySelector(".hero-head");
+  if(!fig || !vid || !cvs) return;
+  const saveData = navigator.connection && navigator.connection.saveData;
+  if(reduced || saveData){
+    vid.removeAttribute("autoplay");
+    vid.pause(); vid.removeAttribute("src"); vid.load();
+    return; /* static cutout only */
+  }
+  const ctx = cvs.getContext("2d",{willReadFrequently:true});
+  if(!ctx) return;
+  /* canvas resolution: display size × dpr, clamped for perf */
+  const dispW = fig.clientWidth || 440;
+  const W = Math.round(Math.min(604, Math.max(420, dispW * Math.min(devicePixelRatio||1, 1.6))));
+  const H = Math.round(W * 16 / 9);
+  cvs.width = W; cvs.height = H;
+  /* bottom rows fade into the black page (torso bleed) */
+  const rowFade = new Float32Array(H).fill(1);
+  const fadeStart = Math.round(H * .9);
+  for(let y=fadeStart; y<H; y++) rowFade[y] = 1 - (y-fadeStart)/(H-fadeStart) * .85;
+
+  let live = false, running = false, dead = false;
+  let frames = 0, slowMs = 0;
+  const rvfc = "requestVideoFrameCallback" in HTMLVideoElement.prototype;
+
+  function draw(){
+    const t0 = performance.now();
+    ctx.drawImage(vid, 0, 0, W, H);
+    const img = ctx.getImageData(0, 0, W, H), d = img.data;
+    for(let y=0; y<H; y++){
+      const fade = rowFade[y];
+      let i = y * W * 4;
+      const end = i + W * 4;
+      for(; i<end; i+=4){
+        const r = d[i], g = d[i+1], b = d[i+2];
+        const dom = g - (r > b ? r : b);
+        if(dom >= 90){ d[i+3] = 0; continue; }        /* pure green screen */
+        let a = 1;
+        if(dom > 20){ a = (90 - dom) / 70; a = a*a*(3 - 2*a); } /* feather */
+        let gg = g, bb = b;
+        const cap = (r + b) / 2 + 2;
+        if(gg > cap) gg = cap;                        /* despill */
+        if(r < 90 && bb > r + 18) bb = r + 18;        /* kill teal in hair */
+        if(a < 1){                                    /* edge pixels → grey */
+          const grey = .299*r + .587*gg + .114*bb, m = (1-a) * .85;
+          d[i]   = r  + (grey - r)  * m;
+          d[i+1] = gg + (grey - gg) * m;
+          d[i+2] = bb + (grey - bb) * m;
+        }else{ d[i+1] = gg; d[i+2] = bb; }
+        d[i+3] = 255 * a * fade;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    if(!live){ live = true; fig.classList.add("head-live"); }
+    /* low-end guard: if keying can't keep up, fall back to the cutout */
+    if(frames < 90){
+      slowMs += performance.now() - t0; frames++;
+      if(frames === 90 && slowMs / 90 > 26) fallback();
+    }
+  }
+  let gen = 0;
+  function loop(my){
+    if(!running || dead || my !== gen) return;
+    if(vid.readyState >= 2 && !vid.paused) draw();
+    if(rvfc) vid.requestVideoFrameCallback(()=>loop(my));
+    else requestAnimationFrame(()=>loop(my));
+  }
+  function start(){
+    if(running || dead) return;
+    running = true;
+    vid.play().catch(()=>{ if(!live) fallback(); });
+    loop(++gen);
+  }
+  function stop(){ running = false; gen++; vid.pause(); }
+  function fallback(){
+    dead = true; stop();
+    fig.classList.remove("head-live");
+    vid.removeAttribute("src"); vid.load();
+  }
+  vid.addEventListener("error", fallback);
+  vid.addEventListener("stalled", ()=>{ if(!live) setTimeout(()=>{ if(!live && vid.readyState < 2) fallback(); }, 6000); });
+  /* only key frames while the hero is on screen */
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(entries=>{
+      entries.forEach(en=>{ en.isIntersecting ? start() : stop(); });
+    },{threshold:.04}).observe(fig);
+  }else start();
+  document.addEventListener("visibilitychange", ()=>{
+    if(document.hidden) stop();
+    else if(fig.getBoundingClientRect().bottom > 0) start();
+  });
+})();
 
 /* ---------- video: brand film + reels ---------- */
 const film = document.getElementById("brandFilm");

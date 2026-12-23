@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261223v3">
+<link rel="stylesheet" href="style.css?v=20261223v4">
 </head>
 <body>
 <div class="preloader" aria-hidden="true"><div class="pre-name">STEVEN&nbsp;LU</div><div class="pre-count">0</div></div>
@@ -41,8 +41,10 @@
     <span class="line chrome reveal">STEVEN</span>
     <span class="line outline reveal">LU</span>
   </h1>
-  <figure class="hero-figure reveal">
+  <figure class="hero-figure reveal" role="img" aria-label="Steven Lu, head slowly turning">
     <img class="hero-cutout" src="assets/steven-cutout.webp" alt="Steven Lu">
+    <canvas class="hero-head" width="576" height="1024" aria-hidden="true"></canvas>
+    <video class="hero-head-src" src="assets/steven-head-turn.mp4" muted loop playsinline autoplay preload="auto" aria-hidden="true" tabindex="-1"></video>
     <figcaption data-i18n="heroCap">Steven Lu — UI/UX &amp; marketing</figcaption>
   </figure>
   <div class="hero-copy reveal">
@@ -279,6 +281,6 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
-<script src="script.js?v=20261223v3"></script>
+<script src="script.js?v=20261223v4"></script>
 </body>
 </html>
