@@ -63,7 +63,14 @@ function setLang(lang){
     if(text && text !== el.textContent) setTimeout(()=>scramble(el,text), i*35);
   });
 }
-document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{ setLang(b.dataset.lang); glitchBurst(); }));
+function glitchBurst(){
+  if(reduced) return;
+  document.querySelectorAll(".hero-name,.sec-head h2,.contact-mail").forEach(el=>{
+    el.classList.remove("glitching"); void el.offsetWidth; el.classList.add("glitching");
+    setTimeout(()=>el.classList.remove("glitching"),480);
+  });
+}
 
 /* hero rotating trilingual word */
 const words = ["marknadsföring","content","内容营销","e-handel","social media","社交媒体"];
@@ -121,7 +128,7 @@ if(hasGsap && typeof ScrollTrigger !== "undefined" && !reduced){
       scrollTrigger:{trigger:el,start:"top 88%"}});
   });
   /* image parallax */
-  document.querySelectorAll(".case-media img,.stack-main,.hero-photo img").forEach(img=>{
+  document.querySelectorAll(".case-media img,.stack-main").forEach(img=>{
     gsap.fromTo(img,{yPercent:-6},{yPercent:6,ease:"none",
       scrollTrigger:{trigger:img.closest("figure,div,article")||img,start:"top bottom",end:"bottom top",scrub:true}});
   });
@@ -266,4 +273,111 @@ document.querySelectorAll(".vimeo-facade").forEach(btn=>{
     btn.classList.add("playing");
   },{once:true});
 });
+
+/* ---------- pixel portrait — ae.STEVEN decode ---------- */
+(function pixelFace(){
+  const wrap = document.querySelector(".pixel-wrap");
+  const canvas = document.querySelector(".pixel-face");
+  const img = wrap && wrap.querySelector("img");
+  if(!wrap || !canvas || !img || reduced) return;
+  const ctx = canvas.getContext("2d");
+  const COLS = 54;
+  let cells = [], W = 0, H = 0, cell = 0, rows = 0;
+  let px = -9999, py = -9999, pointerOn = false, visible = true, raf = 0, t0 = performance.now();
+  const imgObj = new Image();
+  imgObj.src = img.getAttribute("src");
+
+  function build(){
+    const r = wrap.getBoundingClientRect();
+    if(r.width < 40) return;
+    const dpr = Math.min(1.5, devicePixelRatio || 1);
+    W = r.width; H = r.height;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    cell = W / COLS; rows = Math.ceil(H / cell);
+    /* sample the portrait (object-fit:cover, position top) */
+    const off = document.createElement("canvas");
+    off.width = COLS; off.height = rows;
+    const octx = off.getContext("2d", {willReadFrequently:true});
+    const iw = imgObj.naturalWidth, ih = imgObj.naturalHeight;
+    if(!iw) return;
+    const scale = Math.max(COLS/iw, rows/ih);
+    const sw = COLS/scale, sh = rows/scale;
+    octx.drawImage(imgObj, (iw-sw)/2, 0, sw, sh, 0, 0, COLS, rows);
+    const data = octx.getImageData(0,0,COLS,rows).data;
+    cells = [];
+    for(let y=0;y<rows;y++) for(let x=0;x<COLS;x++){
+      const i = (y*COLS+x)*4;
+      let R=data[i], G=data[i+1], B=data[i+2];
+      /* silver-lavender grade: lift toward chrome, keep identity */
+      const lum = (R*.299+G*.587+B*.114)/255;
+      R = Math.round(R*.72 + (150+lum*105)*.28);
+      G = Math.round(G*.72 + (145+lum*100)*.28);
+      B = Math.round(B*.78 + (190+lum*65)*.22);
+      cells.push({x:x*cell, y:y*cell, cx:(x+.5)*cell, cy:(y+.5)*cell,
+        c:`rgb(${R},${G},${B})`, lum, rev:0, seed:Math.random()*Math.PI*2});
+    }
+  }
+  function frame(now){
+    raf = 0;
+    if(!visible || !cells.length) return;
+    const t = (now - t0)/1000;
+    ctx.clearRect(0,0,W,H);
+    /* intro decode sweep: a wave of clarity passes once */
+    const sweep = t < 2.6 ? (t/2.6)*(H+240)-120 : -9999;
+    const radius = Math.max(90, W*.34);
+    let moving = pointerOn || t < 2.8;
+    for(const c of cells){
+      let target = 0;
+      if(pointerOn){
+        const d = Math.hypot(c.cx-px, c.cy-py);
+        target = Math.max(0, 1 - d/radius);
+        target = target*target*(3-2*target);
+      }
+      if(sweep > -9000){
+        const sd = Math.abs(c.cy - sweep);
+        target = Math.max(target, Math.max(0, 1 - sd/130));
+      }
+      c.rev += (target - c.rev) * .14;
+      if(Math.abs(target - c.rev) > .004) moving = true;
+      if(c.rev > .985) continue;               /* fully decoded: photo shows */
+      const breathe = .92 + .08*Math.sin(t*1.6 + c.seed + c.cy*.012);
+      const size = cell * breathe * (1 - c.rev*.92);
+      const a = 1 - c.rev;
+      ctx.globalAlpha = a;
+      ctx.fillStyle = c.c;
+      const o = (cell - size)/2;
+      ctx.fillRect(c.x+o, c.y+o, size, size);
+      if(c.lum > .78 && c.rev < .5){           /* chrome sparkle on highlights */
+        ctx.globalAlpha = a*.55;
+        ctx.fillStyle = "#f4f6ff";
+        ctx.fillRect(c.x+o, c.y+o, size, Math.max(1,size*.22));
+      }
+    }
+    ctx.globalAlpha = 1;
+    if(moving || pointerOn) raf = requestAnimationFrame(frame);
+    else raf = requestAnimationFrame(frame);    /* gentle idle breathing */
+  }
+  function kick(){ if(!raf && visible) raf = requestAnimationFrame(frame); }
+  function setPointer(e){
+    const r = wrap.getBoundingClientRect();
+    px = e.clientX - r.left; py = e.clientY - r.top; pointerOn = true; kick();
+  }
+  wrap.addEventListener("pointermove", setPointer, {passive:true});
+  wrap.addEventListener("pointerdown", setPointer, {passive:true});
+  wrap.addEventListener("pointerleave", ()=>{ pointerOn=false; kick(); });
+  wrap.addEventListener("pointerup", e=>{ if(e.pointerType!=="mouse"){ pointerOn=false; kick(); } });
+  new IntersectionObserver(en=>{
+    visible = en[0].isIntersecting;
+    if(visible) kick(); else if(raf){ cancelAnimationFrame(raf); raf=0; }
+  },{threshold:.05}).observe(wrap);
+  let rT; addEventListener("resize",()=>{ clearTimeout(rT); rT=setTimeout(()=>{ build(); kick(); },160); });
+  if(imgObj.complete && imgObj.naturalWidth){ build(); kick(); }
+  else imgObj.addEventListener("load",()=>{ build(); kick(); });
+  /* occasional idle glitch on the hero name */
+  if(!reduced){
+    setInterval(()=>{ if(Math.random()<.4 && scrollY < innerHeight) glitchBurst(); }, 7000);
+  }
+})();
+
 })();

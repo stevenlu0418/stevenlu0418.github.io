@@ -10,7 +10,7 @@
 <meta property="og:image" content="assets/steven-portrait.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,700;0,800;0,900;1,900&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,700;0,800;0,900;1,900&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -39,8 +39,8 @@
 <section class="hero">
   <p class="hero-meta reveal"><span class="dot"></span><span data-i18n="heroMeta">Stockholm, Sweden — Marketing Specialist @ Plantamed AB</span></p>
   <h1 class="hero-name">
-    <span class="line reveal">STEVEN</span>
-    <span class="line outline reveal">LU<em class="serif-i" data-i18n="heroSerif">marknadsföring</em></span>
+    <span class="line chrome reveal">STEVEN</span>
+    <span class="line outline chrome-outline reveal">LU<em class="serif-i" data-i18n="heroSerif">marknadsföring</em></span>
   </h1>
   <div class="hero-grid">
     <div class="hero-copy reveal">
@@ -51,7 +51,13 @@
       </div>
     </div>
     <figure class="hero-photo reveal">
-      <img src="assets/steven-portrait.jpg" alt="Portrait of Steven Lu">
+      <div class="pixel-wrap">
+        <img src="assets/steven-portrait.jpg" alt="Portrait of Steven Lu">
+        <canvas class="pixel-face" aria-hidden="true"></canvas>
+        <span class="hud hud-tl" aria-hidden="true">AE.STEVEN // 59.33°N 18.07°E</span>
+        <span class="hud hud-br" aria-hidden="true">SYS.READY — HOVER TO DECODE</span>
+        <i class="corner c-tl" aria-hidden="true"></i><i class="corner c-tr" aria-hidden="true"></i><i class="corner c-bl" aria-hidden="true"></i><i class="corner c-br" aria-hidden="true"></i>
+      </div>
       <figcaption data-i18n="heroCap">Steven Lu — IT, Media &amp; Design, Södertörn University</figcaption>
       <span class="badge-spin" aria-hidden="true">SVENSKA · ENGLISH · 中文 · SVENSKA · ENGLISH · 中文 ·</span>
     </figure>
