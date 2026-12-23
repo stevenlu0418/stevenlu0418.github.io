@@ -28,7 +28,7 @@ const dict = {
     skinQuizCap:"Hudquizzen jag byggde · svara, matcha, rekommendation",
     plantTag:"Sajten jag designade & byggde",plantKick:"Webbdesign, e-handel & SEO",
     plantTitle:"Plantamed — ett svenskt kosttillskottsvarumärke från 1979, ombyggt online",
-    case1:"Jag designade och byggde plantamed.net och driver innehållet från ax till limpa: produkttexter och kampanjcopy på tre språk, WordPress/WooCommerce-listor strukturerade för sök, säljmaterial för distributörer kontrollerat mot märkningsregler tillsammans med regulatoriska kollegor, och exportdokumentation för partners från JD International i Kina till Faire wholesale.",
+    case1:"Jag designade och byggde plantamed.se och driver innehållet från ax till limpa: produkttexter och kampanjcopy på tre språk, WordPress/WooCommerce-listor strukturerade för sök, säljmaterial för distributörer kontrollerat mot märkningsregler tillsammans med regulatoriska kollegor, och exportdokumentation för partners från JD International i Kina till Faire wholesale.",
     igKick:"Sociala medier & video",igTitle:"Plantamed & BioAsia — innehåll som börjar med en riktig fråga",
     case2:"Kosttillskottsinnehåll faller när det låter som en etikett. Jag planerar kring frågorna folk faktiskt ställer — sömn, energi, en nordisk vinterrutin — och skriver, filmar och klipper det själv. LinkedIn, Facebook och Instagram för Plantamed; LinkedIn, Facebook och YouTube för BioAsia. Varje omgång granskas mot siffrorna innan nästa planeras.",
     evanKick:"Innehåll & tillväxt",evanTitle:"Evan Beauty Center — en video, 232 000 visningar, 15 000 gilla-markeringar",
