@@ -10,12 +10,12 @@ const dict = {
     navWork:"Arbete",navExp:"Erfarenhet",navAbout:"Om mig",navContact:"Kontakt",
     heroMeta:"Stockholm, Sverige — Marketing Specialist @ Plantamed AB",
     heroLede:"Hej, jag är Steven. Jag marknadsför svenska varumärken mot världen — och mot kinesiska målgrupper — på tre språk. Jag skriver sidan, filmar videon, designar kampanjen och bygger butiken den landar i. De flesta team delar det på tre personer. Jag har aldrig sett poängen.",
-    heroCta1:"Se arbetet ↓",heroCap:"Steven Lu — IT, Media & Design, Södertörns högskola",
+    heroCta1:"Se arbetet ↓",heroCap:"Steven Lu — UI/UX & marknadsföring",
     num1:"visningar på en video — Evan Beauty Center, planerad, filmad & klippt av mig",
     num2:"gilla-markeringar på samma video. Kroken först, produkten sen.",
     num3:"arbetsspråk — mandarin modersmål, svenska & engelska flytande",
     num4:"det svenska heritage-varumärke jag marknadsför idag: Plantamed, Slätviken",
-    workTitle:"Utvalt arbete",workSub:"Riktiga varumärken, riktiga kanaler, siffror jag kan peka på.",
+    workTitle:"Utvalt arbete",workSub:"Nyast först. Riktiga varumärken, riktiga kanaler, siffror jag kan peka på.",
     filmKick:"Varumärkesfilm · Koncept, produktion & klippning",
     filmTitle:"Plantamed — varumärkesfilmen. En barndom i skogen, ett laboratorium, ett namn föds.",
     filmBody:"102 sekunder varumärkesberättande som jag gjort för Plantamed: från en flicka som läser i den svenska skogen till laboratoriet i Slätviken där namnet skissades fram, med avslutning på vetefälten. Tryck på play — ljud på.",
@@ -26,10 +26,29 @@ const dict = {
     case4:"Två saker jag gjorde för Skinroller 2024. Först korta reklamfilmer för sociala medier — kroken i första sekunden, produkten som svaret. Sedan hudquiz-sidan: besökaren svarar på några frågor om hudtyp och besvär — akne, pigmentfläckar, torrhet — och quizzen matchar rätt ingredienser och produkter, med en personlig rekommendation att köpa direkt. Den gör \u201cjag vet inte vad jag ska köpa\u201d till ett guidat svar. Runt det min vanliga loop: Hotjar-analys, A/B-test av CTA, Figma-prototyper och responsiva sidor.",
     skinVidCap:"Reklamfilm jag gjort för Skinroller · 0:21",
     skinQuizCap:"Hudquizzen jag byggde · svara, matcha, rekommendation",
+    plantTag:"Sajten jag designade & byggde",plantKick:"Webbdesign, e-handel & SEO",
+    plantTitle:"Plantamed — ett svenskt kosttillskottsvarumärke från 1979, ombyggt online",
+    case1:"Jag designade och byggde plantamed.net och driver innehållet från ax till limpa: produkttexter och kampanjcopy på tre språk, WordPress/WooCommerce-listor strukturerade för sök, säljmaterial för distributörer kontrollerat mot märkningsregler tillsammans med regulatoriska kollegor, och exportdokumentation för partners från JD International i Kina till Faire wholesale.",
+    igKick:"Sociala medier & video",igTitle:"Plantamed & BioAsia — innehåll som börjar med en riktig fråga",
+    case2:"Kosttillskottsinnehåll faller när det låter som en etikett. Jag planerar kring frågorna folk faktiskt ställer — sömn, energi, en nordisk vinterrutin — och skriver, filmar och klipper det själv. LinkedIn, Facebook och Instagram för Plantamed; LinkedIn, Facebook och YouTube för BioAsia. Varje omgång granskas mot siffrorna innan nästa planeras.",
+    evanKick:"Innehåll & tillväxt",evanTitle:"Evan Beauty Center — en video, 232 000 visningar, 15 000 gilla-markeringar",
+    case3:"Som Marketing Coordinator planerade, filmade och klippte jag salongens Instagram- och TikTok-innehåll, designade kampanjgrafik, drev influencersamarbeten och byggde om vägen från inlägg till bokning via webbplatsen och Bokadirekt. Kundfeedback och Excel-uppföljning av intäkter/lager slöt loopen — innehållsbeslut kom från data, inte smak.",
+    skokWhen:"UI/UX-studier",skokKick:"UX-forskning",skokTitle:"Skokloster slott — UX-forskning för en besöksupplevelse",
+    skokBody:"Personas, empathy maps, kundresor och lo-fi- till hi-fi-prototyper för Skokloster slott, från mina UI/UX-studier — forskningsvanan jag fortfarande tar med till varje kampanj: se vad folk gör, designa sedan nästa steg.",
+    yifangKick:"Grafisk design",yifangTitle:"YiFang — affischserie för ett frukttevarumärke",
+    yifangBody:"Där det började: en affischserie och webbvisuellt för frukttevarumärket YiFang 2022, inklusive säsongsdesign i begränsad upplaga. Ren grafisk design — typografi, färg och aptit — innan marknadsföring och kod kom in.",
+    exp1:"Innehåll på tre språk, e-handel, sociala medier för Plantamed & BioAsia, distributörs- & exportkoordinering Sverige–Kina.",
+    exp2:"Säsongsbutik och värdskap på mandarin ombord på Östersjöfärjor.",
+    exp3:"Instagram/TikTok från ax till limpa — video med 232K visningar — kampanjer, influencers, bokningstratt.",
+    exp4:"Innehåll, SEO, Hotjar-analys, A/B-test av CTA, Figma-prototyper.",
+    exp5:"Butiksförsäljning och momsåterbäring för internationella besökare.",
+    exp6when:"Studier",exp6title:"Studerade UI/UX & marknadsföring",
+    exp6:"UX-forskning, interaktionsdesign, frontendutveckling, grafisk design och videoproduktion.",
+    sk4p:"Mandarin modersmål · Svenska flytande · Engelska flytande",
     expTitle:"Erfarenhet",expSub:"Marknadsföring först — med butiksgolv och färjedäck däremellan. Det märks i texterna.",
     skillTitle:"Verktygslåda",sk1:"Design & video",sk2:"Webb & e-handel",sk3:"Tillväxt & data",sk4:"Språk",
     aboutBig:"Bas i Stockholm. Jag koordinerar partners i Sverige och Kina, skriver produktsidan på tre språk, filmar videon och kollar siffrorna efteråt.",
-    aboutSmall:"Den mixen — digital marknadsföring, e-handel och en designutbildning — är poängen. De flesta team skickar arbetet mellan marknadsförare, designer och utvecklare. Med mig är det ett samtal.",
+    aboutSmall:"Den mixen — digital marknadsföring, e-handel och UI/UX-design — är poängen. De flesta team skickar arbetet mellan marknadsförare, designer och utvecklare. Med mig är det ett samtal.",
     contactKicker:"Har du en roll eller ett projekt?",
     foot:"Designad & byggd för hand — HTML, CSS, JS. Ingen mall."
   }
@@ -38,7 +57,7 @@ const originals = {};
 document.querySelectorAll("[data-i18n]").forEach(el=>{ originals[el.dataset.i18n]=el.textContent; });
 
 /* scramble decode — the signature interaction */
-const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ中文营销设计电商视频品牌";
+const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ0123456789/—";
 function scramble(el, finalText){
   if(reduced){ el.textContent = finalText; return; }
   const len = finalText.length; let frame = 0;
@@ -63,22 +82,8 @@ function setLang(lang){
     if(text && text !== el.textContent) setTimeout(()=>scramble(el,text), i*35);
   });
 }
-document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{ setLang(b.dataset.lang); glitchBurst(); }));
-function glitchBurst(){
-  if(reduced) return;
-  document.querySelectorAll(".hero-name,.sec-head h2,.contact-mail").forEach(el=>{
-    el.classList.remove("glitching"); void el.offsetWidth; el.classList.add("glitching");
-    setTimeout(()=>el.classList.remove("glitching"),480);
-  });
-}
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{ setLang(b.dataset.lang); }));
 
-/* hero rotating trilingual word */
-const words = ["marknadsföring","content","内容营销","e-handel","social media","社交媒体"];
-const serifEl = document.querySelector(".serif-i");
-if(serifEl && !reduced){
-  let wi = 0;
-  setInterval(()=>{ wi=(wi+1)%words.length; scramble(serifEl, words[wi]); }, 2600);
-}
 
 /* ---------- preloader ---------- */
 const pre = document.querySelector(".preloader");
@@ -213,11 +218,11 @@ if(fine && !reduced){
     el.addEventListener("mouseleave",()=>{ el.style.transform=""; });
   });
   /* hero mouse parallax */
-  const hero = document.querySelector(".hero"), photo = document.querySelector(".hero-photo");
+  const hero = document.querySelector(".hero"), photo = document.querySelector(".hero-figure");
   if(hero && photo && hasGsap){
     hero.addEventListener("mousemove",e=>{
       const dx=(e.clientX/innerWidth-.5), dy=(e.clientY/innerHeight-.5);
-      gsap.to(photo,{x:dx*22,y:dy*16,rotate:dx*1.6,duration:.7,ease:"power3.out"});
+      gsap.to(photo,{x:dx*18,y:dy*10,rotate:dx*1.1,duration:.9,ease:"power3.out"});
       gsap.to(".hero-name",{x:dx*-14,duration:.9,ease:"power3.out"});
     });
   }
@@ -273,111 +278,5 @@ document.querySelectorAll(".vimeo-facade").forEach(btn=>{
     btn.classList.add("playing");
   },{once:true});
 });
-
-/* ---------- pixel portrait — ae.STEVEN decode ---------- */
-(function pixelFace(){
-  const wrap = document.querySelector(".pixel-wrap");
-  const canvas = document.querySelector(".pixel-face");
-  const img = wrap && wrap.querySelector("img");
-  if(!wrap || !canvas || !img || reduced) return;
-  const ctx = canvas.getContext("2d");
-  const COLS = 54;
-  let cells = [], W = 0, H = 0, cell = 0, rows = 0;
-  let px = -9999, py = -9999, pointerOn = false, visible = true, raf = 0, t0 = performance.now();
-  const imgObj = new Image();
-  imgObj.src = img.getAttribute("src");
-
-  function build(){
-    const r = wrap.getBoundingClientRect();
-    if(r.width < 40) return;
-    const dpr = Math.min(1.5, devicePixelRatio || 1);
-    W = r.width; H = r.height;
-    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    cell = W / COLS; rows = Math.ceil(H / cell);
-    /* sample the portrait (object-fit:cover, position top) */
-    const off = document.createElement("canvas");
-    off.width = COLS; off.height = rows;
-    const octx = off.getContext("2d", {willReadFrequently:true});
-    const iw = imgObj.naturalWidth, ih = imgObj.naturalHeight;
-    if(!iw) return;
-    const scale = Math.max(COLS/iw, rows/ih);
-    const sw = COLS/scale, sh = rows/scale;
-    octx.drawImage(imgObj, (iw-sw)/2, 0, sw, sh, 0, 0, COLS, rows);
-    const data = octx.getImageData(0,0,COLS,rows).data;
-    cells = [];
-    for(let y=0;y<rows;y++) for(let x=0;x<COLS;x++){
-      const i = (y*COLS+x)*4;
-      let R=data[i], G=data[i+1], B=data[i+2];
-      /* silver-lavender grade: lift toward chrome, keep identity */
-      const lum = (R*.299+G*.587+B*.114)/255;
-      R = Math.round(R*.72 + (150+lum*105)*.28);
-      G = Math.round(G*.72 + (145+lum*100)*.28);
-      B = Math.round(B*.78 + (190+lum*65)*.22);
-      cells.push({x:x*cell, y:y*cell, cx:(x+.5)*cell, cy:(y+.5)*cell,
-        c:`rgb(${R},${G},${B})`, lum, rev:0, seed:Math.random()*Math.PI*2});
-    }
-  }
-  function frame(now){
-    raf = 0;
-    if(!visible || !cells.length) return;
-    const t = (now - t0)/1000;
-    ctx.clearRect(0,0,W,H);
-    /* intro decode sweep: a wave of clarity passes once */
-    const sweep = t < 2.6 ? (t/2.6)*(H+240)-120 : -9999;
-    const radius = Math.max(90, W*.34);
-    let moving = pointerOn || t < 2.8;
-    for(const c of cells){
-      let target = 0;
-      if(pointerOn){
-        const d = Math.hypot(c.cx-px, c.cy-py);
-        target = Math.max(0, 1 - d/radius);
-        target = target*target*(3-2*target);
-      }
-      if(sweep > -9000){
-        const sd = Math.abs(c.cy - sweep);
-        target = Math.max(target, Math.max(0, 1 - sd/130));
-      }
-      c.rev += (target - c.rev) * .14;
-      if(Math.abs(target - c.rev) > .004) moving = true;
-      if(c.rev > .985) continue;               /* fully decoded: photo shows */
-      const breathe = .92 + .08*Math.sin(t*1.6 + c.seed + c.cy*.012);
-      const size = cell * breathe * (1 - c.rev*.92);
-      const a = 1 - c.rev;
-      ctx.globalAlpha = a;
-      ctx.fillStyle = c.c;
-      const o = (cell - size)/2;
-      ctx.fillRect(c.x+o, c.y+o, size, size);
-      if(c.lum > .78 && c.rev < .5){           /* chrome sparkle on highlights */
-        ctx.globalAlpha = a*.55;
-        ctx.fillStyle = "#f4f6ff";
-        ctx.fillRect(c.x+o, c.y+o, size, Math.max(1,size*.22));
-      }
-    }
-    ctx.globalAlpha = 1;
-    if(moving || pointerOn) raf = requestAnimationFrame(frame);
-    else raf = requestAnimationFrame(frame);    /* gentle idle breathing */
-  }
-  function kick(){ if(!raf && visible) raf = requestAnimationFrame(frame); }
-  function setPointer(e){
-    const r = wrap.getBoundingClientRect();
-    px = e.clientX - r.left; py = e.clientY - r.top; pointerOn = true; kick();
-  }
-  wrap.addEventListener("pointermove", setPointer, {passive:true});
-  wrap.addEventListener("pointerdown", setPointer, {passive:true});
-  wrap.addEventListener("pointerleave", ()=>{ pointerOn=false; kick(); });
-  wrap.addEventListener("pointerup", e=>{ if(e.pointerType!=="mouse"){ pointerOn=false; kick(); } });
-  new IntersectionObserver(en=>{
-    visible = en[0].isIntersecting;
-    if(visible) kick(); else if(raf){ cancelAnimationFrame(raf); raf=0; }
-  },{threshold:.05}).observe(wrap);
-  let rT; addEventListener("resize",()=>{ clearTimeout(rT); rT=setTimeout(()=>{ build(); kick(); },160); });
-  if(imgObj.complete && imgObj.naturalWidth){ build(); kick(); }
-  else imgObj.addEventListener("load",()=>{ build(); kick(); });
-  /* occasional idle glitch on the hero name */
-  if(!reduced){
-    setInterval(()=>{ if(Math.random()<.4 && scrollY < innerHeight) glitchBurst(); }, 7000);
-  }
-})();
 
 })();
