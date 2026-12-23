@@ -62,12 +62,15 @@ a{color:inherit;text-decoration:none}
 .hero-name .outline{color:transparent;-webkit-text-stroke:2px var(--silver)}
 /* head-turn figure — chroma-keyed video floating in the page, no frame
    (Kevin-style matte portrait; static cutout is poster/fallback) */
-.hero-figure{position:relative;z-index:3;align-self:center;width:min(500px,88vw);aspect-ratio:4/4.6;overflow:hidden;margin:5vh auto -28px;pointer-events:none}
+.hero-figure{position:relative;z-index:3;align-self:center;width:min(500px,88vw);aspect-ratio:4/4.6;overflow:hidden;margin:5vh auto -28px;pointer-events:auto;cursor:pointer;outline:none}
 .hero-head{position:relative;z-index:2;display:block;width:100%;height:auto;opacity:0;transition:opacity .7s ease;filter:drop-shadow(0 30px 60px rgba(0,0,0,.65))}
 .hero-head-src{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .hero-cutout{position:absolute;z-index:1;left:0;top:0;width:100%;height:auto;filter:drop-shadow(0 30px 60px rgba(0,0,0,.65));animation:breathe 7s ease-in-out infinite;transform-origin:50% 100%;transition:opacity .7s ease}
 .hero-figure.head-live .hero-head{opacity:1}
 .hero-figure.head-live .hero-cutout{opacity:0}
+.hero-cutout-ae{opacity:0!important;z-index:1}
+.hero-figure.mode-ae:not(.head-live) .hero-cutout-ae{opacity:1!important}
+.hero-figure.mode-ae:not(.head-live) .hero-cutout:not(.hero-cutout-ae){opacity:0}
 @keyframes breathe{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.012) rotate(.35deg)}}
 .hero-figure figcaption{position:absolute;right:6px;bottom:18px;font:500 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);writing-mode:vertical-rl}
 .hero-copy{position:relative;z-index:3;margin-top:4.5vh;max-width:720px}
@@ -268,3 +271,49 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
 
 /* liquid-metal type: chrome flows faster while the hero is hovered */
 .hero:hover .hero-name .chrome{animation-duration:2.6s}
+
+
+/* ---------- v15 · WDA: identity morph, clones, fracture ---------- */
+/* REAL / æ mode label on the hero figure */
+.hero-mode{position:absolute;left:6px;top:14px;z-index:4;display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;font:700 11px var(--mono);letter-spacing:.18em;background:rgba(5,5,6,.55);backdrop-filter:blur(6px)}
+.hero-mode i{font-style:normal;padding:6px 13px;color:var(--muted);transition:.35s}
+.hero-mode .mode-real{background:#fff;color:#000}
+.hero-figure.mode-ae .mode-real{background:none;color:var(--muted)}
+.hero-figure.mode-ae .mode-ae{background:var(--chrome);color:#000}
+.hero-figure:focus-visible{box-shadow:0 0 0 1px var(--silver)}
+/* clone afterimages behind the hero name (lagging silver outlines) */
+.hero-name .clone{position:absolute;inset:0;pointer-events:none;opacity:0;will-change:transform,opacity}
+.hero-name .clone .line{color:transparent;-webkit-text-stroke:1.5px rgba(201,204,212,.75);background:none;-webkit-background-clip:border-box}
+.hero-name{isolation:isolate}
+.hero-name .line{position:relative;z-index:2}
+.hero-name .clone{z-index:1}
+/* fracture headings: two halves slide together on entry */
+.sec-head h2{position:relative;color:transparent}
+.sec-head h2::before,.sec-head h2::after{content:attr(data-text);position:absolute;inset:0;color:var(--ink);transition:transform 1s cubic-bezier(.22,1,.36,1),opacity .8s;opacity:0}
+.sec-head h2::before{clip-path:inset(0 0 49% 0);transform:translateX(-26px)}
+.sec-head h2::after{clip-path:inset(51% 0 0 0);transform:translateX(26px)}
+.sec-head.fractured h2::before,.sec-head.fractured h2::after{transform:translateX(0);opacity:1}
+.sec-head h2 .fracture-line{position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,var(--silver),transparent);transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.22,1,.36,1) .15s,opacity .6s .9s}
+.sec-head.fractured h2 .fracture-line{transform:scaleX(1);opacity:0}
+/* scroll-velocity slice glitch (subtle, inner media only) */
+.case-media img,.phone img,.phone video,.poster-strip img{translate:var(--gx,0px) 0}
+/* clone factory strip in About */
+.clone-strip{margin:56px calc(-1 * clamp(20px,5vw,72px)) -10px;border-top:1px solid rgba(5,5,6,.14);overflow:hidden;padding-top:18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.clone-track{display:flex;gap:34px;width:max-content;animation:clone-drift 46s linear infinite}
+.clone-track img{height:118px;width:auto;object-fit:contain;object-position:top;filter:grayscale(1) contrast(1.06);opacity:.92}
+.clone-track img:nth-child(even){opacity:.45}
+.clone-track img.clone-flip{transform:scaleX(-1)}
+@keyframes clone-drift{to{transform:translateX(-50%)}}
+/* identity switch above contact */
+.identity{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:34px;font:500 13px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.identity-switch{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px}
+.identity-switch button{background:none;border:0;color:var(--muted);font:700 12px var(--mono);letter-spacing:.16em;padding:8px 20px;border-radius:99px;cursor:pointer;transition:.3s}
+.identity-switch button.active{background:#fff;color:#000}
+.identity-switch button[data-mode="ae"].active{background:var(--chrome)}
+@media(max-width:640px){.clone-track img{height:88px}.hero-mode{top:8px}}
+@media(prefers-reduced-motion:reduce){
+  .clone-track{animation:none}
+  .sec-head h2{color:var(--ink)}
+  .sec-head h2::before,.sec-head h2::after{display:none}
+  .hero-name .clone{display:none}
+}

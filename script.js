@@ -52,7 +52,7 @@ const dict = {
     skillTitle:"Verktygslåda",sk1:"Design & video",sk2:"Webb & e-handel",sk3:"Tillväxt & data",sk4:"Språk",
     aboutBig:"Bas i Stockholm. Jag koordinerar partners i Sverige och Kina, skriver produktsidan på tre språk, filmar videon och kollar siffrorna efteråt.",
     aboutSmall:"Den mixen — digital marknadsföring, e-handel och UI/UX-design — är poängen. De flesta team skickar arbetet mellan marknadsförare, designer och utvecklare. Med mig är det ett samtal.",
-    contactKicker:"Har du en roll eller ett projekt?",
+    contactKicker:"Har du en roll eller ett projekt?",whichReal:"Vem är den riktiga?",
     whyLabel:"Varför",
     howLabel:"Hur",
     workSub:"Nyast först. Varje arbete: varför det finns, hur jag gjorde det, vad jag gjorde det med.",
@@ -100,7 +100,7 @@ document.querySelectorAll("[data-i18n]").forEach(el=>{ originals[el.dataset.i18n
 /* scramble decode — the signature interaction */
 const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ0123456789/—";
 function scramble(el, finalText){
-  if(reduced){ el.textContent = finalText; return; }
+  if(reduced){ el.textContent = finalText; if(el.tagName==="H2") el.dataset.text = finalText; return; }
   const len = finalText.length; let frame = 0;
   const total = Math.min(28, 10 + len);
   (function tick(){
@@ -111,7 +111,7 @@ function scramble(el, finalText){
       out += finalText[i]===" " ? " " : GLYPHS[Math.floor(Math.random()*GLYPHS.length)];
     }
     el.textContent = out;
-    if(frame < total) requestAnimationFrame(tick); else el.textContent = finalText;
+    if(frame < total) requestAnimationFrame(tick); else { el.textContent = finalText; if(el.tagName==="H2") el.dataset.text = finalText; }
   })();
 }
 function setLang(lang){
@@ -289,14 +289,41 @@ if(fine && !reduced){
    frame-skipping instead of being dropped to the still image. */
 (function(){
   const fig = document.querySelector(".hero-figure");
-  const vid = fig && fig.querySelector(".hero-head-src");
+  const vid = fig && fig.querySelector(".hero-head-src:not(.hero-head-src-ae)");
+  const vidAe = fig && fig.querySelector(".hero-head-src-ae");
   const cvs = fig && fig.querySelector(".hero-head");
   if(!fig || !vid || !cvs) return;
+  /* identity state shared with the contact switch (window hook below) */
+  let mode = "real", morph = 0, morphDir = 0; /* morph 0=real 1=æ */
+  window.__setIdentity = m => setMode(m);
+  function setMode(m){
+    if(m === mode) return;
+    mode = m;
+    fig.classList.toggle("mode-ae", m === "ae");
+    fig.setAttribute("aria-pressed", m === "ae" ? "true" : "false");
+    document.querySelectorAll(".identity-switch button").forEach(b=>
+      b.classList.toggle("active", b.dataset.mode === m));
+    morphDir = m === "ae" ? 1 : -1;
+    if(reduced) morph = m === "ae" ? 1 : 0;
+    if(vidAe && m === "ae"){ vidAe.muted = true; vidAe.play().catch(()=>{}); }
+  }
+  if(!reduced){
+    fig.addEventListener("mouseenter", ()=>{ if(fine) setMode("ae"); });
+    fig.addEventListener("mouseleave", ()=>{ if(fine) setMode("real"); });
+    fig.addEventListener("click", ()=>{ if(!fine) setMode(mode === "ae" ? "real" : "ae"); });
+    fig.addEventListener("keydown", e=>{
+      if(e.key === "Enter" || e.key === " "){ e.preventDefault(); setMode(mode === "ae" ? "real" : "ae"); }
+    });
+  }else{
+    fig.addEventListener("click", ()=>setMode(mode === "ae" ? "real" : "ae"));
+  }
   if(reduced){
     vid.removeAttribute("autoplay");
     vid.pause(); vid.removeAttribute("src"); vid.load();
-    return; /* static cutout only */
+    if(vidAe){ vidAe.pause(); vidAe.removeAttribute("src"); vidAe.load(); }
+    return; /* static cutouts only, click swaps REAL/æ */
   }
+  if(vidAe){ vidAe.muted = true; vidAe.defaultMuted = true; vidAe.playsInline = true; }
   /* iOS Safari only autoplays when muted is set as a property, not
      just the attribute — set both, plus inline playback */
   vid.muted = true; vid.defaultMuted = true;
@@ -320,10 +347,13 @@ if(fine && !reduced){
   let frames = 0, slowMs = 0, skip = 0, tick = 0;
   const rvfc = "requestVideoFrameCallback" in HTMLVideoElement.prototype;
 
-  function draw(){
-    const t0 = performance.now();
-    ctx.drawImage(vid, 0, 0, W, H);
-    const img = ctx.getImageData(0, 0, W, H), d = img.data;
+  const offA = document.createElement("canvas"), offB = document.createElement("canvas");
+  const octxA = offA.getContext("2d",{willReadFrequently:true});
+  const octxB = offB.getContext("2d",{willReadFrequently:true});
+  function keyInto(v, oc, octx){
+    if(oc.width !== W || oc.height !== H){ oc.width = W; oc.height = H; }
+    octx.drawImage(v, 0, 0, W, H);
+    const img = octx.getImageData(0, 0, W, H), d = img.data;
     for(let y=0; y<H; y++){
       const fade = rowFade[y];
       let i = y * W * 4;
@@ -347,7 +377,35 @@ if(fine && !reduced){
         d[i+3] = 255 * a * fade;
       }
     }
-    ctx.putImageData(img, 0, 0);
+    octx.putImageData(img, 0, 0);
+  }
+  function draw(){
+    const t0 = performance.now();
+    if(morphDir !== 0){
+      morph += morphDir * .045;
+      if(morph >= 1){ morph = 1; morphDir = 0; }
+      if(morph <= 0){ morph = 0; morphDir = 0; }
+    }
+    const aeReady = vidAe && vidAe.readyState >= 2;
+    if(morph === 0 || !aeReady){
+      keyInto(vid, offA, octxA);
+      ctx.clearRect(0,0,W,H); ctx.drawImage(offA,0,0);
+    }else if(morph === 1){
+      keyInto(vidAe, offB, octxB);
+      ctx.clearRect(0,0,W,H); ctx.drawImage(offB,0,0);
+    }else{
+      /* slice morph: horizontal bands alternate real/æ with a
+         slight horizontal offset that settles as the morph lands */
+      keyInto(vid, offA, octxA);
+      keyInto(vidAe, offB, octxB);
+      ctx.clearRect(0,0,W,H);
+      const bands = 14, bh = H / bands, settle = Math.sin(morph * Math.PI);
+      for(let i=0;i<bands;i++){
+        const useAe = (i / bands) < morph;
+        const dx = (i % 2 ? 1 : -1) * settle * 14;
+        ctx.drawImage(useAe ? offB : offA, 0, i*bh, W, bh+1, dx, i*bh, W, bh+1);
+      }
+    }
     if(!live){ live = true; fig.classList.add("head-live"); }
     /* adaptive quality, never a hard fallback: if keying is slow,
        shrink the canvas once and skip every other frame — the head
@@ -383,9 +441,10 @@ if(fine && !reduced){
     if(running || dead) return;
     running = true;
     tryPlay();
+    if(vidAe){ vidAe.muted = true; vidAe.play().catch(()=>{}); } /* keep æ warm for instant morph */
     loop(++gen);
   }
-  function stop(){ running = false; gen++; vid.pause(); }
+  function stop(){ running = false; gen++; vid.pause(); if(vidAe) vidAe.pause(); }
   function fallback(){
     dead = true; stop();
     fig.classList.remove("head-live");
@@ -464,5 +523,69 @@ document.querySelectorAll(".vimeo-facade").forEach(btn=>{
     btn.classList.add("playing");
   },{once:true});
 });
+
+
+/* ---------- v15 · WDA interactions ---------- */
+/* fracture headings */
+document.querySelectorAll(".sec-head h2").forEach(h=>{
+  h.dataset.text = h.textContent;
+  const line = document.createElement("i");
+  line.className = "fracture-line"; line.setAttribute("aria-hidden","true");
+  h.appendChild(line);
+});
+if(!reduced && "IntersectionObserver" in window){
+  const fio = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){ en.target.classList.add("fractured"); fio.unobserve(en.target); }
+    });
+  },{threshold:.4});
+  document.querySelectorAll(".sec-head").forEach(el=>fio.observe(el));
+}else{
+  document.querySelectorAll(".sec-head").forEach(el=>el.classList.add("fractured"));
+}
+/* identity switch (contact) — sets hero form and shows it */
+document.querySelectorAll(".identity-switch button").forEach(b=>{
+  b.addEventListener("click",()=>{
+    if(window.__setIdentity) window.__setIdentity(b.dataset.mode);
+    const fig = document.getElementById("heroFigure");
+    if(fig){ lenis ? lenis.scrollTo(fig,{offset:-90}) : fig.scrollIntoView({behavior:reduced?"auto":"smooth"}); }
+  });
+});
+/* clone afterimages + scroll-velocity slice glitch */
+if(!reduced){
+  const name = document.querySelector(".hero-name");
+  const clones = [];
+  if(name){
+    for(let i=0;i<2;i++){
+      const c = document.createElement("span");
+      c.className = "clone"; c.setAttribute("aria-hidden","true");
+      c.innerHTML = '<span class="line">STEVEN</span><span class="line">LU</span>';
+      name.appendChild(c); clones.push({el:c,x:0,y:0,lag:.10 - i*.035});
+    }
+  }
+  let tx=0, ty=0, lastY=scrollY, gx=0;
+  addEventListener("mousemove",e=>{
+    tx = (e.clientX/innerWidth - .5) * -34;
+    ty = (e.clientY/innerHeight - .5) * -16;
+  },{passive:true});
+  (function wdaLoop(){
+    const dy = scrollY - lastY; lastY = scrollY;
+    /* clone lag: copies trail the name, opacity from motion energy */
+    const energy = Math.min(1, Math.abs(dy)/46 + Math.abs(tx)/90);
+    clones.forEach((c,i)=>{
+      c.x += (tx*(1+i*.7) - c.x) * c.lag;
+      c.y += (ty*(1+i*.7) + dy*.35*(i+1) - c.y) * c.lag;
+      const drift = Math.min(1, Math.hypot(c.x-tx, c.y-ty)/42);
+      c.el.style.transform = `translate(${c.x}px,${c.y}px)`;
+      c.el.style.opacity = (drift * (i===0?.5:.28)).toFixed(3);
+    });
+    /* slice glitch only on genuinely fast scroll, decays fast */
+    const target = Math.abs(dy) > 42 ? Math.max(-6, Math.min(6, dy*.06)) : 0;
+    gx += (target - gx) * .35;
+    if(Math.abs(gx) < .05) gx = 0;
+    document.documentElement.style.setProperty("--gx", gx.toFixed(2)+"px");
+    requestAnimationFrame(wdaLoop);
+  })();
+}
 
 })();
