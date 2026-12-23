@@ -317,3 +317,49 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   .sec-head h2::before,.sec-head h2::after{display:none}
   .hero-name .clone{display:none}
 }
+
+/* ---------- desktop/tablet layout repair ---------- */
+/* timeline rail: wide enough for "2024–25" in Syne, year never clipped */
+.tl-line{left:176px}
+.tl-node{grid-template-columns:176px minmax(0,1fr);gap:clamp(28px,4vw,64px)}
+.tl-rail{padding-right:32px;z-index:3}
+.tl-year{font-size:clamp(19px,2vw,27px);white-space:nowrap}
+.tl-node-now .tl-year{font-size:clamp(24px,2.8vw,38px)}
+.tl-label{white-space:normal;line-height:1.5}
+/* videos get the full content width, not a half column */
+.ig-case{grid-template-columns:1fr;gap:clamp(26px,3.5vw,44px)}
+.ig-case .case-body{order:1;max-width:880px}
+.ig-case .ig-grid{order:2;grid-template-columns:repeat(4,1fr);gap:18px}
+.evan-videos{grid-template-columns:1fr;gap:clamp(26px,3.5vw,44px)}
+.evan-videos .evan-vid-head{max-width:880px}
+.evan-grid{grid-template-columns:repeat(3,1fr);gap:18px;margin-top:0}
+.film-frame{width:100%}
+.skin-video{max-width:400px;justify-self:center;width:100%}
+.skin-demo{max-width:360px}
+/* Evan: number sized to the layout, not dominating it */
+.case-dark{grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,4.5vw,72px);align-items:start}
+.case-big-num{font-size:clamp(58px,7.5vw,112px);line-height:.95;padding-top:8px;white-space:nowrap}
+/* tablet: stack two-column cases earlier, keep phones large */
+@media(max-width:1180px){
+  .tl-line{left:150px}
+  .tl-node{grid-template-columns:150px minmax(0,1fr)}
+  .ig-case .ig-grid{grid-template-columns:repeat(2,1fr)}
+  .evan-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:1024px){
+  .case,.case-gallery{grid-template-columns:1fr}
+  .case-dark{grid-template-columns:auto minmax(0,1fr)}
+  .case-media img{aspect-ratio:16/9}
+  .evan-grid{grid-template-columns:repeat(2,1fr)}
+  .poster-strip-3{grid-template-columns:repeat(3,1fr)}
+  .skin-video,.skin-demo{max-width:380px}
+}
+@media(max-width:820px){
+  .tl-line{left:128px}
+  .tl-node{grid-template-columns:128px minmax(0,1fr);gap:24px}
+  .tl-rail{padding-right:26px}
+  .tl-year{font-size:19px}
+  .tl-node-now .tl-year{font-size:23px}
+  .case-dark{grid-template-columns:1fr;gap:18px}
+  .case-big-num{font-size:64px}
+}
