@@ -21,34 +21,17 @@ const dict = {
     filmBody:"102 sekunder varumärkesberättande som jag gjort för Plantamed: från en flicka som läser i den svenska skogen till laboratoriet i Slätviken där namnet skissades fram, med avslutning på vetefälten. Tryck på play — ljud på.",
     filmPlay:"Spela filmen · 1:42",filmCap:"Plantameds varumärkesfilm · koncept, produktion & klippning av mig",
     igXmasCap:"Julreel · ”God jul” från Gamla Stan",
+    skinKick:"Video & hudquiz-webbapp",
+    skinTitle:"Skinroller — reklamfilmen, och en quiz som säljer rätt produkt",
+    case4:"Två saker jag gjorde för Skinroller 2024. Först korta reklamfilmer för sociala medier — kroken i första sekunden, produkten som svaret. Sedan hudquiz-sidan: besökaren svarar på några frågor om hudtyp och besvär — akne, pigmentfläckar, torrhet — och quizzen matchar rätt ingredienser och produkter, med en personlig rekommendation att köpa direkt. Den gör \u201cjag vet inte vad jag ska köpa\u201d till ett guidat svar. Runt det min vanliga loop: Hotjar-analys, A/B-test av CTA, Figma-prototyper och responsiva sidor.",
+    skinVidCap:"Reklamfilm jag gjort för Skinroller · 0:21",
+    skinQuizCap:"Hudquizzen jag byggde · svara, matcha, rekommendation",
     expTitle:"Erfarenhet",expSub:"Marknadsföring först — med butiksgolv och färjedäck däremellan. Det märks i texterna.",
     skillTitle:"Verktygslåda",sk1:"Design & video",sk2:"Webb & e-handel",sk3:"Tillväxt & data",sk4:"Språk",
     aboutBig:"Bas i Stockholm. Jag koordinerar partners i Sverige och Kina, skriver produktsidan på tre språk, filmar videon och kollar siffrorna efteråt.",
     aboutSmall:"Den mixen — digital marknadsföring, e-handel och en designutbildning — är poängen. De flesta team skickar arbetet mellan marknadsförare, designer och utvecklare. Med mig är det ett samtal.",
     contactKicker:"Har du en roll eller ett projekt?",
     foot:"Designad & byggd för hand — HTML, CSS, JS. Ingen mall."
-  },
-  zh:{
-    navWork:"作品",navExp:"经历",navAbout:"关于",navContact:"联系",
-    heroMeta:"瑞典斯德哥尔摩 — Plantamed AB 市场专员",
-    heroLede:"你好，我是 Steven。我用三种语言把瑞典品牌推向世界，也把它们带给中文受众。页面我写、视频我拍、活动我设计、承接流量的网店我来建。多数团队把这些分给三个人，我一直没觉得有这个必要。",
-    heroCta1:"看作品 ↓",heroCap:"Steven Lu — IT、媒体与设计，南泰尔耶大学",
-    num1:"一条视频的播放量 — Evan Beauty Center，我策划、拍摄、剪辑",
-    num2:"同一条视频的点赞。钩子先行，产品随后。",
-    num3:"种工作语言 — 中文母语，瑞典语与英语流利",
-    num4:"我现在负责的瑞典老品牌：Plantamed，创立于 Slätviken",
-    workTitle:"精选作品",workSub:"真实品牌、真实渠道、拿得出手的数字。",
-    filmKick:"品牌片 · 创意、制作与剪辑",
-    filmTitle:"Plantamed 品牌片 — 森林里的童年、一间实验室、一个名字的诞生。",
-    filmBody:"我为 Plantamed 做的 102 秒品牌故事：从在瑞典森林里读书的女孩，到 Slätviken 实验室里一笔笔勾勒出品牌名，最后落在麦田。点播放，记得开声音。",
-    filmPlay:"播放品牌片 · 1:42",filmCap:"Plantamed 品牌片 · 创意、制作、剪辑均由我完成",
-    igXmasCap:"圣诞 Reel · 来自老城的 “God jul”",
-    expTitle:"经历",expSub:"以营销为主线，中间穿插零售与邮轮一线。文案里看得出来。",
-    skillTitle:"工具箱",sk1:"设计与视频",sk2:"网站与电商",sk3:"增长与数据",sk4:"语言",
-    aboutBig:"常驻斯德哥尔摩。我协调瑞典与中国的合作伙伴，用三种语言写产品页，拍视频，事后复盘数据。",
-    aboutSmall:"数字营销、电商加设计背景，这个组合就是重点。多数团队在营销、设计、开发之间来回交接，和我合作只是一次对话。",
-    contactKicker:"有职位或项目想聊？",
-    foot:"纯手工设计与开发 — HTML、CSS、JS。没有模板。"
   }
 };
 const originals = {};
@@ -72,7 +55,7 @@ function scramble(el, finalText){
   })();
 }
 function setLang(lang){
-  document.documentElement.lang = lang==="zh" ? "zh-CN" : lang;
+  document.documentElement.lang = lang;
   document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("active", b.dataset.lang===lang));
   document.querySelectorAll("[data-i18n]").forEach((el,i)=>{
     const key = el.dataset.i18n;
@@ -211,7 +194,7 @@ if(fine && !reduced){
     cur.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`;
     requestAnimationFrame(follow);
   })();
-  document.querySelectorAll(".case-media,.ig-grid,.poster-strip,.case-media-stack,.contact-mail,.film-frame").forEach(el=>{
+  document.querySelectorAll(".case-media,.ig-grid,.poster-strip,.skin-media,.contact-mail,.film-frame").forEach(el=>{
     el.addEventListener("mouseenter",()=>cur.classList.add("grow"));
     el.addEventListener("mouseleave",()=>cur.classList.remove("grow"));
   });
@@ -256,4 +239,31 @@ if(reels.length && !reduced){
 }else{
   reels.forEach(v=>{ v.controls = true; });
 }
+
+/* ---------- work timeline: progress fill + node activation ---------- */
+const tl = document.querySelector(".tl");
+if(tl){
+  const prog = tl.querySelector(".tl-progress");
+  if(hasGsap && typeof ScrollTrigger!=="undefined" && !reduced){
+    gsap.to(prog,{scaleY:1,ease:"none",
+      scrollTrigger:{trigger:tl,start:"top 62%",end:"bottom 62%",scrub:.4}});
+  }else if(prog){ prog.style.transform="scaleY(1)"; }
+  const nio = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{ if(en.isIntersecting) en.target.classList.add("active"); });
+  },{rootMargin:"-38% 0px -38% 0px"});
+  tl.querySelectorAll(".tl-node").forEach(n=>nio.observe(n));
+}
+/* ---------- vimeo facade (Skinroller ad film) ---------- */
+document.querySelectorAll(".vimeo-facade").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const id = btn.dataset.vimeo;
+    const ifr = document.createElement("iframe");
+    ifr.src = "https://player.vimeo.com/video/"+id+"?autoplay=1&title=0&byline=0&portrait=0";
+    ifr.allow = "autoplay; fullscreen; picture-in-picture";
+    ifr.allowFullscreen = true;
+    ifr.title = "Skinroller ad film by Steven Lu";
+    btn.replaceChildren(ifr);
+    btn.classList.add("playing");
+  },{once:true});
+});
 })();
