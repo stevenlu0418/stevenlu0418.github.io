@@ -284,33 +284,40 @@ if(fine && !reduced){
    Same idea as Kevin Obeid's matte portrait, but the matte is computed
    per frame: alpha from green dominance (feathered), despill, and
    semi-transparent edge pixels pulled toward grey so no green fringe.
-   Static cutout stays as poster / fallback (reduced motion, save-data,
-   load failure, or a device too slow to key frames in real time). */
+   Static cutout is only the poster while the video loads (or for
+   reduced-motion). Slow devices get a lower keying resolution and
+   frame-skipping instead of being dropped to the still image. */
 (function(){
   const fig = document.querySelector(".hero-figure");
   const vid = fig && fig.querySelector(".hero-head-src");
   const cvs = fig && fig.querySelector(".hero-head");
   if(!fig || !vid || !cvs) return;
-  const saveData = navigator.connection && navigator.connection.saveData;
-  if(reduced || saveData){
+  if(reduced){
     vid.removeAttribute("autoplay");
     vid.pause(); vid.removeAttribute("src"); vid.load();
     return; /* static cutout only */
   }
+  /* iOS Safari only autoplays when muted is set as a property, not
+     just the attribute — set both, plus inline playback */
+  vid.muted = true; vid.defaultMuted = true;
+  vid.playsInline = true; vid.setAttribute("playsinline","");
   const ctx = cvs.getContext("2d",{willReadFrequently:true});
   if(!ctx) return;
   /* canvas resolution: display size × dpr, clamped for perf */
   const dispW = fig.clientWidth || 440;
-  const W = Math.round(Math.min(604, Math.max(420, dispW * Math.min(devicePixelRatio||1, 1.6))));
-  const H = Math.round(W * 16 / 9);
+  let W = Math.round(Math.min(512, Math.max(340, dispW * Math.min(devicePixelRatio||1, 1.4))));
+  let H = Math.round(W * 16 / 9);
   cvs.width = W; cvs.height = H;
   /* bottom rows fade into the black page (torso bleed) */
-  const rowFade = new Float32Array(H).fill(1);
-  const fadeStart = Math.round(H * .9);
-  for(let y=fadeStart; y<H; y++) rowFade[y] = 1 - (y-fadeStart)/(H-fadeStart) * .85;
+  let rowFade = makeFade(H);
+  function makeFade(h){
+    const f = new Float32Array(h).fill(1), fs = Math.round(h * .9);
+    for(let y=fs; y<h; y++) f[y] = 1 - (y-fs)/(h-fs) * .85;
+    return f;
+  }
 
   let live = false, running = false, dead = false;
-  let frames = 0, slowMs = 0;
+  let frames = 0, slowMs = 0, skip = 0, tick = 0;
   const rvfc = "requestVideoFrameCallback" in HTMLVideoElement.prototype;
 
   function draw(){
@@ -342,23 +349,40 @@ if(fine && !reduced){
     }
     ctx.putImageData(img, 0, 0);
     if(!live){ live = true; fig.classList.add("head-live"); }
-    /* low-end guard: if keying can't keep up, fall back to the cutout */
-    if(frames < 90){
+    /* adaptive quality, never a hard fallback: if keying is slow,
+       shrink the canvas once and skip every other frame — the head
+       keeps turning, just at a lower resolution */
+    if(frames < 120){
       slowMs += performance.now() - t0; frames++;
-      if(frames === 90 && slowMs / 90 > 26) fallback();
+      if(frames === 120 && slowMs / 120 > 24 && W > 300){
+        W = Math.round(W * .68); H = Math.round(W * 16 / 9);
+        cvs.width = W; cvs.height = H; rowFade = makeFade(H);
+        skip = 1;
+      }
     }
   }
   let gen = 0;
   function loop(my){
     if(!running || dead || my !== gen) return;
-    if(vid.readyState >= 2 && !vid.paused) draw();
+    if(vid.readyState >= 2 && !vid.paused && (tick++ % (skip+1) === 0)) draw();
     if(rvfc) vid.requestVideoFrameCallback(()=>loop(my));
     else requestAnimationFrame(()=>loop(my));
+  }
+  function tryPlay(){
+    vid.muted = true;
+    const p = vid.play();
+    if(p) p.catch(()=>{ /* autoplay refused for now — retry on the
+      first user gesture instead of giving up to the still image */
+      const retry = ()=>{ vid.play().catch(()=>{}); };
+      addEventListener("pointerdown", retry, {once:true});
+      addEventListener("touchstart", retry, {once:true});
+      addEventListener("scroll", retry, {once:true, passive:true});
+    });
   }
   function start(){
     if(running || dead) return;
     running = true;
-    vid.play().catch(()=>{ if(!live) fallback(); });
+    tryPlay();
     loop(++gen);
   }
   function stop(){ running = false; gen++; vid.pause(); }
@@ -367,13 +391,22 @@ if(fine && !reduced){
     fig.classList.remove("head-live");
     vid.removeAttribute("src"); vid.load();
   }
-  vid.addEventListener("error", fallback);
-  vid.addEventListener("stalled", ()=>{ if(!live) setTimeout(()=>{ if(!live && vid.readyState < 2) fallback(); }, 6000); });
+  let retries = 0;
+  function recover(){
+    if(live || dead) return;
+    if(retries++ < 2){ vid.load(); if(running) tryPlay(); }
+    else fallback();
+  }
+  vid.addEventListener("error", recover);
+  vid.addEventListener("stalled", ()=>{ if(!live) setTimeout(()=>{ if(!live && vid.readyState < 2) recover(); }, 6000); });
+  /* paint the first keyed frame as soon as data arrives, even if
+     playback is still waiting on autoplay permission */
+  vid.addEventListener("loadeddata", ()=>{ if(!live && vid.readyState >= 2) draw(); });
   /* only key frames while the hero is on screen */
   if("IntersectionObserver" in window){
     new IntersectionObserver(entries=>{
       entries.forEach(en=>{ en.isIntersecting ? start() : stop(); });
-    },{threshold:.04}).observe(fig);
+    },{threshold:0, rootMargin:"600px 0px"}).observe(fig);
   }else start();
   document.addEventListener("visibilitychange", ()=>{
     if(document.hidden) stop();
@@ -431,29 +464,5 @@ document.querySelectorAll(".vimeo-facade").forEach(btn=>{
     btn.classList.add("playing");
   },{once:true});
 });
-
-/* ---------- v10: liquid orb reacts to cursor; cracked-glass flash ---------- */
-const orb = document.querySelector(".orb");
-if(orb && fine && !reduced){
-  const heroEl = document.querySelector(".hero");
-  heroEl.addEventListener("mousemove",e=>{
-    const r = orb.getBoundingClientRect();
-    const dx = e.clientX-(r.left+r.width/2), dy = e.clientY-(r.top+r.height/2);
-    const dist = Math.hypot(dx,dy);
-    const pull = Math.max(0, 1-dist/520);
-    orb.style.transform = `translate(${dx*pull*.22}px,${dy*pull*.22}px) scale(${1+pull*.16},${1-pull*.07})`;
-  });
-  heroEl.addEventListener("mouseleave",()=>{ orb.style.transform=""; });
-}
-const heroFig = document.querySelector(".hero-figure");
-if(heroFig && !reduced){
-  setInterval(()=>{
-    if(document.hidden) return;
-    const r = heroFig.getBoundingClientRect();
-    if(r.bottom < 0 || r.top > innerHeight) return;
-    heroFig.classList.add("cracked");
-    setTimeout(()=>heroFig.classList.remove("cracked"), 420);
-  }, 8000);
-}
 
 })();
