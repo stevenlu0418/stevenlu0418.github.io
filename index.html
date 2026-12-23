@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261223v8">
+<link rel="stylesheet" href="style.css?v=20261223v9">
 </head>
 <body>
 <div class="preloader" aria-hidden="true"><div class="pre-name">STEVEN&nbsp;LU</div><div class="pre-count">0</div></div>
@@ -204,12 +204,15 @@
         </article>
 
         <article class="case case-flip reveal">
-          <figure class="case-media browser-frame skin-quiz"><div class="bf-bar"><i></i><i></i><i></i><span>skinroller.co — AI hudanalys</span></div><img src="assets/skinroller-quiz-full.jpg" alt="Skinroller AI skin analysis — camera analysis leading to a personal product recommendation"><figcaption class="case-tag"><span data-i18n="skinQuizCap">The AI skin analysis I built · analyse, match, recommend</span> · <a href="https://github.com/stevenlu0418/skinroller-analys" target="_blank" rel="noopener" data-i18n="skinCodeLink">view code ↗</a></figcaption></figure>
+          <figure class="phone skin-demo">
+            <video controls preload="none" playsinline poster="assets/skinroller-demo.jpg" src="assets/skinroller-demo.mp4"></video>
+            <figcaption><span data-i18n="skinDemoCap">Watch the demo — how it works · 1:03</span> · <a href="https://github.com/stevenlu0418/skinroller-analys" target="_blank" rel="noopener" data-i18n="skinCodeLink">view code ↗</a></figcaption>
+          </figure>
           <div class="case-body">
             <p class="case-kicker"><span data-i18n="skin2No">Work 02</span><span data-i18n="skin2Kick">AI skin analysis · Web app, 2024</span></p>
             <h3 data-i18n="skin2Title">Skinroller — an AI skin analysis that recommends the right product</h3>
             <p data-i18n="skin2Body">The project I poured the most into in 2024. People don't buy skincare because they can't tell what their skin actually needs. So I built a web app that looks at your face and answers that question — then points to the exact products that fit.</p>
-            <div class="whyhow"><div><h4 data-i18n="whyLabel">Why</h4><p data-i18n="skin2Why">“I don't know what to buy” is where skincare sales die. A guided analysis turns that hesitation into a personal recommendation — better for the customer, better conversion for the shop.</p></div><div><h4 data-i18n="howLabel">How</h4><p data-i18n="skin2How">Open the page, allow the camera, line your face up in the guide circle. face-api.js detects the face in the browser, the Face++ API analyses it, and you get scores for oil, moisture and sensitivity plus flagged skin concerns. Those results match against a database of 129 products I structured as JSON — by skin type, product type and description — and the recommendations link straight to the product pages. A separate questionnaire page uses the OpenAI API for chat-style skin advice. Privacy first: a consent dialog up front, and the selfie is never saved.</p></div></div>
+            <div class="whyhow"><div><h4 data-i18n="whyLabel">Why</h4><p data-i18n="skin2Why">“I don't know what to buy” is where skincare sales die. A guided analysis turns that hesitation into a personal recommendation — better for the customer, better conversion for the shop.</p></div><div><h4 data-i18n="howLabel">How</h4><p data-i18n="skin2How">Open the page, allow the camera, line your face up in the guide circle. face-api.js detects the face in the browser, the Face++ API analyses it, and you get scores for oil, moisture and sensitivity plus flagged skin concerns. Those results match against a database of 129 products I structured as JSON — by skin type, product type and description — and the recommendations link straight to the product pages. A separate questionnaire page uses the OpenAI API for chat-style skin advice. Before building, I ran a user survey (22 responses) to learn what people actually struggle with, sketched paper prototypes, then designed two hi-fi prototypes in Figma and iterated from there. Privacy first: a consent dialog up front, and the selfie is never saved.</p></div></div>
             <ul class="feature-list">
               <li data-i18n="skinFeat1">Live camera with face guide — mirrored preview, lighting tips</li>
               <li data-i18n="skinFeat2">AI scores: oil · moisture · sensitivity · skin concerns</li>
@@ -217,7 +220,7 @@
               <li data-i18n="skinFeat4">OpenAI-powered questionnaire for follow-up advice</li>
               <li data-i18n="skinFeat5">Consent dialog — your selfie is never stored</li>
             </ul>
-            <ul class="chips"><li>JavaScript</li><li>face-api.js</li><li>Face++ API</li><li>OpenAI API</li><li>JSON product database</li><li>HTML / CSS</li></ul>
+            <ul class="chips"><li>JavaScript</li><li>face-api.js</li><li>Face++ API</li><li>OpenAI API</li><li>JSON product database</li><li>HTML / CSS</li><li>Figma</li><li>User survey</li><li>Paper prototyping</li></ul>
           </div>
         </article>
         </article>
@@ -322,6 +325,6 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
-<script src="script.js?v=20261223v8"></script>
+<script src="script.js?v=20261223v9"></script>
 </body>
 </html>

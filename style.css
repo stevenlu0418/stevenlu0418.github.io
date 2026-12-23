@@ -255,3 +255,6 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
 .feature-list li{font:500 13px var(--mono);color:var(--silver);padding:11px 2px;border-bottom:1px solid var(--line);letter-spacing:.02em}
 .feature-list li::before{content:"— ";color:var(--silver-dim)}
 .skin-video{max-width:340px}
+
+.skin-demo{max-width:300px;justify-self:center;width:100%}
+.skin-demo video{aspect-ratio:404/856}
