@@ -484,3 +484,55 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
 @media(max-width:1100px){
   .evan-grid .phone{flex-basis:calc(50% - 9px)}
 }
+
+/* ---------- mobile (<768px): restore original compact layout ----------
+   Desktop/tablet rules above are untouched; this block only re-asserts
+   the original phone layout that later global rules had overridden. */
+@media(max-width:767px){
+  /* timeline: year as a compact inline label above the content,
+     thin rail at the far left, content takes the full width */
+  .tl-line{left:4px}
+  .tl-node{grid-template-columns:1fr;gap:16px;padding-left:30px}
+  .tl-rail{text-align:left;padding-right:0;padding-top:0}
+  .tl-dot{right:auto;left:-30px;top:10px}
+  .tl-year{position:static;display:inline-block;font-size:23px;white-space:nowrap;
+    color:var(--silver);-webkit-text-stroke:0;background:none}
+  .tl-node-now .tl-year{font-size:26px}
+  .tl-node.active .tl-year{color:#fff;background:none;-webkit-text-stroke:0}
+  .tl-label{position:static;display:inline-block;margin:0 0 0 14px;vertical-align:middle;white-space:nowrap}
+  .tl-content{min-width:0}
+
+  /* hero: original stacked phone order, figure centred */
+  .hero{padding-top:72px}
+  .hero-figure{width:min(370px,90vw);margin:36px auto -28px}
+  .hero-copy{max-width:100%}
+  .hero-lede{max-width:30ch}
+
+  /* cases: single column, media full width */
+  .case,.case-dark,.case-gallery,.case-site,.skin-case{grid-template-columns:1fr;gap:26px}
+  .case-media img{aspect-ratio:16/10}
+  .case-site .case-media img{aspect-ratio:16/10}
+  .whyhow{grid-template-columns:1fr;gap:18px}
+
+  /* video grids: two compact columns, no stagger offsets */
+  .ig-case .ig-grid,.ig-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .evan-grid{gap:12px}
+  .evan-grid .phone{flex-basis:calc(50% - 6px)}
+  .phone:nth-child(odd){transform:none}
+  .phone:hover,.phone:nth-child(odd):hover{transform:none}
+  .poster-strip img:nth-child(even){transform:none}
+  .poster-strip img:hover{transform:none}
+
+  /* Evan: big number + two stat cards, compact */
+  .case-big-num{font-size:64px;padding-top:0}
+  .evan-stats{margin-top:20px}
+  .evan-stats li{padding:18px 12px 18px 2px}
+  .evan-stats strong{font-size:30px}
+
+  /* Skinroller vertical videos: centred, phone-sized */
+  .skin-case .phone,.skin-video{width:min(320px,100%);max-width:320px;margin:0 auto;justify-self:center}
+  .skin-demo{max-width:300px}
+
+  /* EGT photos: three across, tight */
+  .case-products{gap:10px;margin-top:24px}
+}
