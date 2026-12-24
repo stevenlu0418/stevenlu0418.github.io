@@ -536,3 +536,56 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   /* EGT photos: three across, tight */
   .case-products{gap:10px;margin-top:24px}
 }
+
+/* ---------- work grouped by workplace: accordion categories ---------- */
+.cats{border-top:1px solid var(--line)}
+.cat{border-bottom:1px solid var(--line)}
+.cat-head-wrap{margin:0;font:inherit}
+.cat-head{width:100%;display:grid;grid-template-columns:150px minmax(0,1fr) auto auto 56px;align-items:center;gap:clamp(16px,3vw,40px);padding:clamp(20px,2.6vw,30px) 4px;background:none;border:0;color:inherit;text-align:left;cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent}
+.cat-head:focus-visible{outline:1px solid #fff;outline-offset:-1px}
+.cat-year{font-family:var(--display);font-weight:800;font-size:clamp(20px,2.4vw,32px);line-height:1;letter-spacing:-.01em;color:var(--silver);white-space:nowrap;transition:color .45s}
+.cat-main{min-width:0}
+.cat-name{display:block;font-family:var(--display);font-weight:800;font-size:clamp(30px,4.6vw,58px);line-height:1.02;letter-spacing:-.01em;text-transform:uppercase;transition:transform .55s cubic-bezier(.22,1,.36,1),color .45s}
+.cat-role{display:block;font:500 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:9px}
+.cat-thumb{display:block;width:138px;height:86px;overflow:hidden;border:1px solid var(--line);flex:none}
+.cat-thumb img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05);transform:scale(1.02);transition:filter .7s,transform .9s cubic-bezier(.22,1,.36,1)}
+.cat-count{font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.cat-icon{position:relative;width:50px;height:50px;border:1px solid var(--silver-dim);border-radius:50%;justify-self:end;transition:transform .55s cubic-bezier(.22,1,.36,1),border-color .45s,background .45s}
+.cat-icon i{position:absolute;left:50%;top:50%;background:var(--silver);transition:background .45s}
+.cat-icon i:first-child{width:16px;height:1.5px;transform:translate(-50%,-50%)}
+.cat-icon i:last-child{width:1.5px;height:16px;transform:translate(-50%,-50%)}
+@media(hover:hover){
+  .cat-head:hover .cat-name{transform:translateX(10px);color:#fff}
+  .cat-head:hover .cat-thumb img{filter:grayscale(0);transform:scale(1.09)}
+  .cat-head:hover .cat-icon{border-color:#fff}
+}
+.cat.open .cat-year{color:#fff}
+.cat.open .cat-name{color:#fff}
+.cat.open .cat-thumb img{filter:grayscale(0)}
+.cat.open .cat-icon{transform:rotate(135deg);background:#fff;border-color:#fff}
+.cat.open .cat-icon i{background:#000}
+.cat-panel{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .8s cubic-bezier(.22,1,.36,1),visibility 0s linear .8s}
+.cat.open .cat-panel{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .8s cubic-bezier(.22,1,.36,1),visibility 0s}
+.cat-panel-inner{overflow:hidden;min-height:0}
+.cat .tl-content{padding:clamp(16px,2.4vw,30px) 0 clamp(54px,6.5vw,84px)}
+@media(max-width:1100px){
+  .cat-head{grid-template-columns:112px minmax(0,1fr) auto auto 50px;gap:clamp(14px,2.6vw,28px)}
+  .cat-thumb{width:112px;height:72px}
+  .cat-icon{width:46px;height:46px}
+}
+@media(max-width:900px){.cat-count{display:none}.cat-head{grid-template-columns:104px minmax(0,1fr) auto 50px}}
+@media(max-width:767px){
+  .cat-head{grid-template-areas:"year thumb icon" "main thumb icon" "count thumb icon";grid-template-columns:minmax(0,1fr) 84px 44px;gap:5px 14px;padding:20px 2px;align-items:center}
+  .cat-year{grid-area:year;font-size:15px;color:var(--muted)}
+  .cat.open .cat-year{color:#fff}
+  .cat-main{grid-area:main}
+  .cat-name{font-size:clamp(25px,7.6vw,36px)}
+  .cat-role{margin-top:6px;font-size:10px}
+  .cat-thumb{grid-area:thumb;width:84px;height:96px}
+  .cat-count{grid-area:count;display:block;font-size:10px}
+  .cat-icon{grid-area:icon;width:42px;height:42px}
+  .cat .tl-content{padding:12px 0 48px}
+}
+@media(prefers-reduced-motion:reduce){
+  .cat-panel,.cat-icon,.cat-name,.cat-thumb img{transition:none}
+}

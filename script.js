@@ -15,7 +15,7 @@ const dict = {
     num2:"gilla-markeringar på samma video. Kroken först, produkten sen.",
     num3:"arbetsspråk — mandarin modersmål, svenska & engelska flytande",
     num4:"det svenska heritage-varumärke jag marknadsför idag: Plantamed, Slätviken",
-    workTitle:"Utvalt arbete",workSub:"Nyast först. Riktiga varumärken, riktiga kanaler, siffror jag kan peka på.",
+    workTitle:"Utvalt arbete",workSub:"Grupperat per arbetsplats, nyast först. Öppna ett företag för att se arbetet — varför det finns, hur jag gjorde det, vad jag gjorde det med.",
     filmKick:"Varumärkesfilm · Koncept, produktion & klippning",
     filmTitle:"Plantamed — varumärkesfilmen. En barndom i skogen, ett laboratorium, ett namn föds.",
     filmBody:"102 sekunder varumärkesberättande som jag gjort för Plantamed: från en flicka som läser i den svenska skogen till laboratoriet i Slätviken där namnet skissades fram, med avslutning på vetefälten. Tryck på play — ljud på.",
@@ -55,7 +55,7 @@ const dict = {
     contactKicker:"Har du en roll eller ett projekt?",whichReal:"Vem är den riktiga?",
     whyLabel:"Varför",
     howLabel:"Hur",
-    workSub:"Nyast först. Varje arbete: varför det finns, hur jag gjorde det, vad jag gjorde det med.",
+    workSub:"Grupperat per arbetsplats, nyast först. Öppna ett företag för att se arbetet — varför det finns, hur jag gjorde det, vad jag gjorde det med.",
     plantWhy:"Plantamed har gjort kosttillskott i Slätviken sedan 1979, men online syntes det inte. Sajten skulle göra tre jobb samtidigt: övertyga en svensk kund, svara en kinesisk köpare och ge distributörer material de faktiskt kan sälja med.",
     plantHow:"Jag byggde om den i WordPress/WooCommerce, strukturerade varje produktsida för sök, skrev texterna på svenska, engelska och mandarin och kontrollerade distributörernas säljmaterial mot märkningsreglerna innan det gick ut. Design i Figma först, sedan bygge — ingen mall.",
     filmWhy:"Man kan inte påstå sig till förtroende med kosttillskott — och i Sverige får man inte ens försöka. Så i stället för påståenden säljer filmen det konkurrenterna inte kan kopiera: var varumärket kommer ifrån.",
@@ -92,6 +92,11 @@ const dict = {
     skokHow:"Intervjuer och observation först, sedan personas och empathy maps, kundresor och lo-fi-skisser som testades innan hi-fi-prototyper i Figma. Forskning före pixlar — vanan jag fortfarande tar med till varje kampanj.",
     yifangWhy:"Fruktte säljer på aptit och säsong. Affischerna skulle få en dryck i begränsad upplaga att kännas som veckans sak att prova, i butik och på webben.",
     yifangHow:"Typografi, färg och fruktfoto gjorde grovjobbet — säsongsupplagor med eget uttryck, designade i Photoshop och Illustrator. Ren grafisk design, innan marknadsföring och kod kom in.",
+    catPlantRole:"Marknadsspecialist",catPlantCount:"3 projekt",
+    catEvanRole:"Marknadskoordinator",catEvanCount:"2 projekt · 6 TikTok-videor",
+    catSkinRole:"Marknads- & UX-koordinator",catSkinCount:"2 projekt",
+    catSkokRole:"UI/UX-studier",catSkokCount:"1 projekt",
+    catYifangRole:"Grafisk design",catYifangCount:"1 affischserie",
     foot:"Designad & byggd för hand — HTML, CSS, JS. Ingen mall."
   }
 };
@@ -498,18 +503,37 @@ if(reels.length && !reduced){
   reels.forEach(v=>{ v.controls = true; });
 }
 
-/* ---------- work timeline: progress fill + node activation ---------- */
-const tl = document.querySelector(".tl");
-if(tl){
-  const prog = tl.querySelector(".tl-progress");
-  if(hasGsap && typeof ScrollTrigger!=="undefined" && !reduced){
-    gsap.to(prog,{scaleY:1,ease:"none",
-      scrollTrigger:{trigger:tl,start:"top 62%",end:"bottom 62%",scrub:.4}});
-  }else if(prog){ prog.style.transform="scaleY(1)"; }
-  const nio = new IntersectionObserver(entries=>{
-    entries.forEach(en=>{ if(en.isIntersecting) en.target.classList.add("active"); });
-  },{rootMargin:"-38% 0px -38% 0px"});
-  tl.querySelectorAll(".tl-node").forEach(n=>nio.observe(n));
+/* ---------- work by workplace: accordion categories (all collapsed) ---------- */
+function setCat(cat, open){
+  cat.classList.toggle("open", open);
+  const btn = cat.querySelector(".cat-head");
+  if(btn) btn.setAttribute("aria-expanded", String(open));
+  if(!open){
+    cat.querySelectorAll("video").forEach(v=>{ if(!v.paused) v.pause(); });
+  }else{
+    /* anything already in view must end visible even if its
+       scroll-reveal trigger was measured while collapsed */
+    requestAnimationFrame(()=>{
+      cat.querySelectorAll(".reveal").forEach(el=>{
+        if(el.getBoundingClientRect().top < innerHeight*.92){
+          el.style.opacity = "1"; el.style.transform = "none";
+        }
+      });
+    });
+  }
+  if(hasGsap && typeof ScrollTrigger!=="undefined"){
+    ScrollTrigger.refresh();
+    setTimeout(()=>ScrollTrigger.refresh(), 850);
+  }
+}
+document.querySelectorAll(".cat").forEach(cat=>{
+  const btn = cat.querySelector(".cat-head");
+  if(btn) btn.addEventListener("click", ()=>setCat(cat, !cat.classList.contains("open")));
+});
+/* deep link: #work-plantamed etc. opens that category */
+if(location.hash.startsWith("#work-")){
+  const target = document.querySelector(location.hash + ".cat");
+  if(target) setCat(target, true);
 }
 /* ---------- vimeo facade (Skinroller ad film) ---------- */
 document.querySelectorAll(".vimeo-facade").forEach(btn=>{

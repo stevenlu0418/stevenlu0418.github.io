@@ -17,6 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <noscript><style>.reveal{opacity:1!important;transform:none!important}.preloader{display:none!important}</style></noscript>
+<noscript><style>.cat-panel{grid-template-rows:1fr !important;visibility:visible !important}.cat-icon{display:none}</style></noscript>
 </head>
 <body>
 <div class="preloader" aria-hidden="true"><div class="pre-name">STEVEN&nbsp;LU</div><div class="pre-count">0</div></div>
@@ -94,15 +95,21 @@
   <div class="sec-head reveal">
     <span class="sec-no">01</span>
     <h2 data-i18n="workTitle">Selected work</h2>
-    <p data-i18n="workSub">Newest first. Every piece: why it exists, how I made it, what I made it with.</p>
+    <p data-i18n="workSub">Grouped by workplace, newest first. Open a company to see the work — why it exists, how I made it, what I made it with.</p>
   </div>
 
-  <div class="tl">
-    <div class="tl-line" aria-hidden="true"><i class="tl-progress"></i></div>
+  <div class="tl cats">
 
     <!-- 2026 · Plantamed -->
-    <div class="tl-node tl-node-now">
-      <div class="tl-rail"><span class="tl-dot" aria-hidden="true"></span><span class="tl-year">2026</span><span class="tl-label">Plantamed</span></div>
+    <section class="cat" id="work-plantamed">
+      <h3 class="cat-head-wrap"><button class="cat-head" type="button" id="head-plantamed" aria-expanded="false" aria-controls="panel-plantamed">
+        <span class="cat-year">2026—</span>
+        <span class="cat-main"><span class="cat-name">Plantamed</span><span class="cat-role" data-i18n="catPlantRole">Marketing Specialist</span></span>
+        <span class="cat-thumb"><img src="assets/plantamed-woodland.webp" alt="Plantamed website — sunlit Swedish forest" loading="lazy"></span>
+        <span class="cat-count" data-i18n="catPlantCount">3 projects</span>
+        <span class="cat-icon" aria-hidden="true"><i></i><i></i></span>
+      </button></h3>
+      <div class="cat-panel" id="panel-plantamed" role="region" aria-labelledby="head-plantamed"><div class="cat-panel-inner">
       <div class="tl-content">
         <article class="case case-site reveal">
           <figure class="case-media browser-frame"><div class="bf-bar"><i></i><i></i><i></i><span>plantamed.se</span></div><img src="assets/plantamed-woodland.webp" alt="Plantamed website hero — sunlit Swedish forest"><figcaption class="case-tag"><span data-i18n="plantTag">The site I designed &amp; built</span> · <a href="https://plantamed.se/" target="_blank" rel="noopener">visit ↗</a></figcaption></figure>
@@ -154,11 +161,19 @@
           </div>
         </article>
       </div>
-    </div>
+      </div></div>
+    </section>
 
     <!-- 2024–25 · Evan Beauty -->
-    <div class="tl-node">
-      <div class="tl-rail"><span class="tl-dot" aria-hidden="true"></span><span class="tl-year">2024–25</span><span class="tl-label">Evan Beauty</span></div>
+    <section class="cat" id="work-evan">
+      <h3 class="cat-head-wrap"><button class="cat-head" type="button" id="head-evan" aria-expanded="false" aria-controls="panel-evan">
+        <span class="cat-year">2024–25</span>
+        <span class="cat-main"><span class="cat-name">Evan Beauty</span><span class="cat-role" data-i18n="catEvanRole">Marketing Coordinator</span></span>
+        <span class="cat-thumb"><img src="assets/evan-headspa-1.jpg" alt="Evan Head Spa treatment" loading="lazy"></span>
+        <span class="cat-count" data-i18n="catEvanCount">2 projects · 6 TikToks</span>
+        <span class="cat-icon" aria-hidden="true"><i></i><i></i></span>
+      </button></h3>
+      <div class="cat-panel" id="panel-evan" role="region" aria-labelledby="head-evan"><div class="cat-panel-inner">
       <div class="tl-content">
         <article class="case case-dark reveal">
           <div class="evan-side">
@@ -194,11 +209,19 @@
           </div>
         </article>
       </div>
-    </div>
+      </div></div>
+    </section>
 
     <!-- 2024 · Skinroller -->
-    <div class="tl-node">
-      <div class="tl-rail"><span class="tl-dot" aria-hidden="true"></span><span class="tl-year">2024</span><span class="tl-label">Skinroller</span></div>
+    <section class="cat" id="work-skinroller">
+      <h3 class="cat-head-wrap"><button class="cat-head" type="button" id="head-skinroller" aria-expanded="false" aria-controls="panel-skinroller">
+        <span class="cat-year">2024</span>
+        <span class="cat-main"><span class="cat-name">Skinroller</span><span class="cat-role" data-i18n="catSkinRole">Marketing &amp; UX Coordinator</span></span>
+        <span class="cat-thumb"><img src="assets/skinroller-video-poster.jpg" alt="Skinroller reklamfilm — Välj din avatar" loading="lazy"></span>
+        <span class="cat-count" data-i18n="catSkinCount">2 projects</span>
+        <span class="cat-icon" aria-hidden="true"><i></i><i></i></span>
+      </button></h3>
+      <div class="cat-panel" id="panel-skinroller" role="region" aria-labelledby="head-skinroller"><div class="cat-panel-inner">
       <div class="tl-content">
         <article class="case skin-case reveal">
           <figure class="phone skin-video">
@@ -238,11 +261,19 @@
           </div>
         </article>
       </div>
-    </div>
+      </div></div>
+    </section>
 
     <!-- Skokloster · UX research -->
-    <div class="tl-node">
-      <div class="tl-rail"><span class="tl-dot" aria-hidden="true"></span><span class="tl-year">2024–25</span><span class="tl-label">Skokloster</span></div>
+    <section class="cat" id="work-skokloster">
+      <h3 class="cat-head-wrap"><button class="cat-head" type="button" id="head-skokloster" aria-expanded="false" aria-controls="panel-skokloster">
+        <span class="cat-year">2024–25</span>
+        <span class="cat-main"><span class="cat-name">Skokloster</span><span class="cat-role" data-i18n="catSkokRole">UI/UX studies</span></span>
+        <span class="cat-thumb"><img src="assets/personas.jpg" alt="Skokloster Castle UX personas" loading="lazy"></span>
+        <span class="cat-count" data-i18n="catSkokCount">1 project</span>
+        <span class="cat-icon" aria-hidden="true"><i></i><i></i></span>
+      </button></h3>
+      <div class="cat-panel" id="panel-skokloster" role="region" aria-labelledby="head-skokloster"><div class="cat-panel-inner">
       <div class="tl-content">
         <article class="case case-gallery reveal">
           <div class="case-body">
@@ -258,11 +289,19 @@
           </div>
         </article>
       </div>
-    </div>
+      </div></div>
+    </section>
 
     <!-- 2022 · YiFang -->
-    <div class="tl-node">
-      <div class="tl-rail"><span class="tl-dot" aria-hidden="true"></span><span class="tl-year">2022</span><span class="tl-label">YiFang</span></div>
+    <section class="cat" id="work-yifang">
+      <h3 class="cat-head-wrap"><button class="cat-head" type="button" id="head-yifang" aria-expanded="false" aria-controls="panel-yifang">
+        <span class="cat-year">2022</span>
+        <span class="cat-main"><span class="cat-name">YiFang</span><span class="cat-role" data-i18n="catYifangRole">Graphic design</span></span>
+        <span class="cat-thumb"><img src="assets/yifang-poster1.jpg" alt="YiFang poster design" loading="lazy"></span>
+        <span class="cat-count" data-i18n="catYifangCount">1 poster series</span>
+        <span class="cat-icon" aria-hidden="true"><i></i><i></i></span>
+      </button></h3>
+      <div class="cat-panel" id="panel-yifang" role="region" aria-labelledby="head-yifang"><div class="cat-panel-inner">
       <div class="tl-content">
         <article class="case case-gallery reveal">
           <div class="case-body">
@@ -279,7 +318,8 @@
           </div>
         </article>
       </div>
-    </div>
+      </div></div>
+    </section>
 
   </div>
 </section>
