@@ -64,6 +64,7 @@ const dict = {
     igHow:"Jag utgår från riktiga kundfrågor, skriver manus kring en fråga per inlägg, filmar och klipper själv och granskar siffrorna innan nästa omgång planeras. Samma loop på Instagram, LinkedIn, Facebook och YouTube — olika klipp per kanal.",
     evanWhy:"En salong behöver inte följare, den behöver bokningar. Varje video hade ett jobb: få någon i Stockholm att vilja ha den behandlingen — och göra bokningen till tio sekunder.",
     evanHow:"Kroken i första sekunden, behandlingen redan igång, text inbränd. Sedan det oglamorösa: tio sekunder från inlägg till Bokadirekt-bokning, och intäktskontroll i Excel för att se vilket innehåll som fyllde stolar. Videon med 232K är den loopen när den klickar.",
+    evanStat1:"visningar på en video",evanStat2:"gilla-markeringar på samma video",evanStat3:"från inlägg till Bokadirekt-bokning",evanStat4:"konton drivna från ax till limpa — Instagram & TikTok",
     evanVidWhy:"Head spa var nytt i Stockholm — de flesta hade aldrig sett ett. Video var snabbaste sättet att förklara en behandling ingen kunde föreställa sig än.",
     evanVidHow:"Jag filmade på salongsgolvet mellan riktiga bokningar: ånga, vatten, LED-ljus, lugnet i det. Korta klipp, trendande ljud där det passade, svenska texter så det funkade utan ljud. Filmat och klippt från ax till limpa av mig.",
     skinVidCap:"Reklamfilm jag gjort för Skinroller · 0:21",

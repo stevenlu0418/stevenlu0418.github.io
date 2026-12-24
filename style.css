@@ -363,3 +363,104 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   .case-dark{grid-template-columns:1fr;gap:18px}
   .case-big-num{font-size:64px}
 }
+
+/* ---------- desktop/tablet re-layout: no empty half-columns ---------- */
+/* Evan stat cards (fill the space under 232K on every size) */
+.evan-stats{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:26px;border-top:1px solid var(--line)}
+.evan-stats li{padding:16px 14px 16px 2px;border-bottom:1px solid var(--line)}
+.evan-stats strong{display:block;font-family:var(--display);font-weight:800;font-size:clamp(24px,2.6vw,38px);letter-spacing:-.02em;line-height:1;color:var(--ink)}
+.evan-stats span{display:block;color:var(--muted);font-size:13.5px;line-height:1.45;margin-top:7px;max-width:22ch}
+
+@media(min-width:768px){
+  /* HERO: name + intro left, figure fills the right half */
+  .hero{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(330px,.96fr);
+    column-gap:clamp(30px,4.5vw,72px);align-items:end}
+  .clone-strip,.hero-meta{grid-column:1/-1}
+  .hero-meta{margin-bottom:3.5vh}
+  .hero-name{grid-column:1;grid-row:3;align-self:end;font-size:clamp(74px,8.4vw,152px)}
+  .hero-copy{grid-column:1;grid-row:4;align-self:start;margin-top:4vh;max-width:640px;padding-bottom:6vh}
+  .hero-figure{grid-column:2;grid-row:3/5;justify-self:end;align-self:end;
+    width:min(600px,100%);margin:0}
+
+  /* TIMELINE YEAR: static, solid, never sticky / never vanishing */
+  .tl-year,.tl-label{position:static}
+  .tl-year{color:var(--silver);-webkit-text-stroke:0;background:none}
+  .tl-node.active .tl-year{color:#fff;background:none;-webkit-text-stroke:0}
+  .tl-rail{padding-top:6px}
+  .tl-label{margin-top:12px}
+
+  /* CASES: media full width, copy in a filled two-column body grid */
+  .case-site,.case-gallery{grid-template-columns:1fr;gap:clamp(28px,3.5vw,48px)}
+  .case-site .case-media img{aspect-ratio:21/9}
+  .case-body{max-width:none}
+  .case-site .case-body,.film-head,.ig-case .case-body,
+  .evan-videos .case-body,.case-gallery .case-body{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    column-gap:clamp(32px,4.5vw,72px);row-gap:0;align-items:start;max-width:none}
+  .case-site .case-kicker,.film-head .case-kicker,.ig-case .case-kicker,
+  .evan-videos .case-kicker,.case-gallery .case-kicker{grid-column:1/-1}
+  .case-site .case-body h3,.film-head h3,.ig-case .case-body h3,
+  .evan-videos .case-body h3,.case-gallery .case-body h3{
+    font-size:clamp(30px,3.4vw,46px);margin-bottom:0}
+  .case-site .case-body>p,.film-head>p,.ig-case .case-body>p,
+  .evan-videos .case-body>p,.case-gallery .case-body>p{max-width:none;padding-top:8px}
+  .case-site .whyhow,.film-head .whyhow,.ig-case .whyhow,
+  .evan-videos .whyhow,.case-gallery .whyhow{grid-column:1/-1;margin-top:34px}
+  .case-site .case-products{margin-top:30px;align-items:center}
+  .case-site .case-products img{width:128px;height:128px}
+  .case-site .chips,.film-head .chips,.ig-case .chips,
+  .evan-videos .chips,.case-gallery .chips{margin-top:30px;align-self:center}
+  .film-head{max-width:none}
+
+  /* EVAN: number + stat cards fill the left column height */
+  .case-dark{grid-template-columns:minmax(300px,.85fr) minmax(0,1.15fr);align-items:stretch}
+  .evan-side{display:flex;flex-direction:column}
+  .evan-stats{margin-top:auto;padding-top:10px}
+  .case-dark .case-body{display:flex;flex-direction:column}
+  .case-dark .chips{margin-top:auto;padding-top:26px}
+
+  /* SKINROLLER: large vertical video + copy column, heights matched */
+  .skin-case{grid-template-columns:minmax(310px,410px) minmax(0,1fr);
+    gap:clamp(32px,4.5vw,72px);align-items:start}
+  .skin-case .phone{width:100%;max-width:none;justify-self:stretch;transform:none}
+  .skin-case .phone:hover{transform:translateY(-6px)}
+  .skin-case .feature-list{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
+  .skin-case .feature-list li:nth-child(odd){border-right:0}
+
+  /* GALLERIES: posters/images full width, large */
+  .poster-strip{gap:18px}
+  .poster-strip-2 img{aspect-ratio:4/3}
+  .poster-strip-3 img{aspect-ratio:3/4.2}
+  .poster-strip img:nth-child(even){transform:none}
+  .poster-strip img:hover{transform:translateY(-8px)}
+
+  /* phone grids stay large */
+  .ig-case .ig-grid{gap:18px}
+  .phone:nth-child(odd){transform:none}
+  .phone:hover,.phone:nth-child(odd):hover{transform:translateY(-6px)}
+}
+@media(min-width:768px) and (max-width:1100px){
+  .hero{grid-template-columns:minmax(0,1fr) minmax(300px,.9fr)}
+  .hero-name{font-size:clamp(64px,8vw,96px)}
+  .hero-figure{width:min(440px,100%)}
+  .case-site .case-media img{aspect-ratio:16/9}
+  .ig-case .ig-grid{grid-template-columns:repeat(2,1fr)}
+  .evan-grid{grid-template-columns:repeat(2,1fr)}
+  .skin-case{grid-template-columns:minmax(280px,340px) minmax(0,1fr)}
+  .case-dark{grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr)}
+  .case-site .case-body,.film-head,.ig-case .case-body,
+  .evan-videos .case-body,.case-gallery .case-body{column-gap:36px}
+}
+@media(min-width:768px) and (max-width:920px){
+  /* narrow tablet: stack Evan/Skinroller but keep every row filled */
+  .case-dark{grid-template-columns:1fr;gap:26px}
+  .evan-side{display:grid;grid-template-columns:auto minmax(0,1fr);gap:36px;align-items:start}
+  .evan-stats{margin-top:0;padding-top:0}
+  .skin-case{grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:32px}
+  .skin-case .whyhow{grid-template-columns:1fr}
+  .skin-case .feature-list{grid-template-columns:1fr}
+}
+@media(min-width:768px) and (max-width:920px){
+  .skin-case{grid-template-columns:minmax(260px,320px) minmax(0,1fr);gap:28px}
+  .skin-case .case-body h3{font-size:27px}
+}
