@@ -614,3 +614,20 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
 @media(min-width:768px) and (max-width:1100px){
   .hero-name{font-size:clamp(60px,7vw,92px)}
 }
+
+/* fix2: STEVEN full width — Syne 800 "STEVEN" = 6.81em (+.14em pad = 6.95em).
+   Font sized from the actual grid column, not raw vw, so N never clips. */
+.hero-name{overflow:visible;min-width:0}
+.hero-name .line{overflow:visible}
+@media(min-width:1101px){
+  /* col1 = (100vw - 2*pad - gap) * .52 ; fs keeps 6.95em inside it with margin */
+  .hero-name{font-size:min(124px,calc(7.3vw - 16px))}
+}
+@media(min-width:768px) and (max-width:1100px){
+  /* col1 = (100vw - 10vw - 4.5vw) / 1.9 ≈ 45vw ; 6.95em must fit */
+  .hero-name{font-size:clamp(44px,6.1vw,68px)}
+}
+@media(max-width:767px){
+  /* content = 100vw - 40px ; 6.95 * 11.8vw = 82vw, leaves margin */
+  .hero-name{font-size:clamp(38px,11.8vw,88px)}
+}
