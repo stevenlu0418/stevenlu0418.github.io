@@ -597,3 +597,20 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
 @media(max-width:767px){
   .cat-head{grid-template-areas:"year icon" "main icon";grid-template-columns:minmax(0,1fr) 44px;gap:5px 14px;padding:20px 2px}
 }
+
+/* fix: accordion + lower, hero STEVEN never covered/clipped */
+.cat-icon{align-self:end;margin-bottom:2px}
+.cat-main{padding-right:10px}
+.cat-name{overflow-wrap:break-word}
+.hero-name{z-index:4;max-width:100%}
+.hero-name .line{white-space:nowrap;padding-right:.14em}
+@media(max-width:767px){
+  .hero-name{font-size:clamp(50px,12.6vw,96px)}
+  .cat-icon{align-self:end;margin-bottom:0}
+}
+@media(min-width:768px){
+  .hero-name{font-size:clamp(70px,7.3vw,140px)}
+}
+@media(min-width:768px) and (max-width:1100px){
+  .hero-name{font-size:clamp(60px,7vw,92px)}
+}
