@@ -92,11 +92,11 @@ const dict = {
     skokHow:"Intervjuer och observation först, sedan personas och empathy maps, kundresor och lo-fi-skisser som testades innan hi-fi-prototyper i Figma. Forskning före pixlar — vanan jag fortfarande tar med till varje kampanj.",
     yifangWhy:"Fruktte säljer på aptit och säsong. Affischerna skulle få en dryck i begränsad upplaga att kännas som veckans sak att prova, i butik och på webben.",
     yifangHow:"Typografi, färg och fruktfoto gjorde grovjobbet — säsongsupplagor med eget uttryck, designade i Photoshop och Illustrator. Ren grafisk design, innan marknadsföring och kod kom in.",
-    catPlantRole:"Marknadsspecialist",catPlantCount:"3 projekt",
-    catEvanRole:"Marknadskoordinator",catEvanCount:"2 projekt · 6 TikTok-videor",
-    catSkinRole:"Marknads- & UX-koordinator",catSkinCount:"2 projekt",
-    catSkokRole:"UI/UX-studier",catSkokCount:"1 projekt",
-    catYifangRole:"Grafisk design",catYifangCount:"1 affischserie",
+    catPlantRole:"Marknadsspecialist",
+    catEvanRole:"Marknadskoordinator",
+    catSkinRole:"Marknads- & UX-koordinator",
+    catSkokRole:"UI/UX-studier",
+    catYifangRole:"Grafisk design",
     foot:"Designad & byggd för hand — HTML, CSS, JS. Ingen mall."
   }
 };

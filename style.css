@@ -589,3 +589,11 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
 @media(prefers-reduced-motion:reduce){
   .cat-panel,.cat-icon,.cat-name,.cat-thumb img{transition:none}
 }
+
+/* accordion head: text only (no thumb, no count) */
+.cat-head{grid-template-columns:150px minmax(0,1fr) 56px}
+@media(max-width:1100px){.cat-head{grid-template-columns:112px minmax(0,1fr) 50px}}
+@media(max-width:900px){.cat-head{grid-template-columns:104px minmax(0,1fr) 50px}}
+@media(max-width:767px){
+  .cat-head{grid-template-areas:"year icon" "main icon";grid-template-columns:minmax(0,1fr) 44px;gap:5px 14px;padding:20px 2px}
+}
