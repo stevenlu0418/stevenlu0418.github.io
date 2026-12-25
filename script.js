@@ -283,7 +283,7 @@ if(track && !reduced){
   if(!reduced){
     fig.addEventListener("mouseenter", ()=>{ if(fine) setMode("ae"); });
     fig.addEventListener("mouseleave", ()=>{ if(fine) setMode("real"); });
-    fig.addEventListener("click", ()=>{ if(!fine) setMode(mode === "ae" ? "real" : "ae"); });
+    fig.addEventListener("click", ()=>setMode(mode === "ae" ? "real" : "ae"));
     fig.addEventListener("keydown", e=>{
       if(e.key === "Enter" || e.key === " "){ e.preventDefault(); setMode(mode === "ae" ? "real" : "ae"); }
     });
