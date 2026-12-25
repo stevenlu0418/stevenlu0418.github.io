@@ -641,3 +641,5 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   .case-dark .whyhow{margin-top:0}
   .case-dark .chips{grid-column:1/-1;margin-top:26px}
 }
+
+.cursor{display:none!important}

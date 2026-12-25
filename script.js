@@ -253,39 +253,6 @@ if(track && !reduced){
   })();
 }
 
-/* custom cursor + magnetic buttons (fine pointers only) */
-if(fine && !reduced){
-  const cur = document.querySelector(".cursor");
-  cur.innerHTML = "<span>VIEW</span>";
-  let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
-  addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY;});
-  (function follow(){
-    cx+=(mx-cx)*.16; cy+=(my-cy)*.16;
-    cur.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`;
-    requestAnimationFrame(follow);
-  })();
-  document.querySelectorAll(".case-media,.ig-grid,.poster-strip,.skin-media,.contact-mail,.film-frame").forEach(el=>{
-    el.addEventListener("mouseenter",()=>cur.classList.add("grow"));
-    el.addEventListener("mouseleave",()=>cur.classList.remove("grow"));
-  });
-  document.querySelectorAll(".btn,.up,.lang button").forEach(el=>{
-    el.addEventListener("mousemove",e=>{
-      const r = el.getBoundingClientRect();
-      el.style.transform = `translate(${(e.clientX-r.left-r.width/2)*.28}px,${(e.clientY-r.top-r.height/2)*.28}px)`;
-    });
-    el.addEventListener("mouseleave",()=>{ el.style.transform=""; });
-  });
-  /* hero mouse parallax */
-  const hero = document.querySelector(".hero"), photo = document.querySelector(".hero-figure");
-  if(hero && photo && hasGsap){
-    hero.addEventListener("mousemove",e=>{
-      const dx=(e.clientX/innerWidth-.5), dy=(e.clientY/innerHeight-.5);
-      gsap.to(photo,{x:dx*6,y:dy*4,rotate:dx*.3,duration:.9,ease:"power3.out"});
-      gsap.to(".hero-name",{x:dx*-14,duration:.9,ease:"power3.out"});
-    });
-  }
-}
-
 /* ---------- hero head-turn: green-screen video keyed onto the page ----------
    Same idea as Kevin Obeid's matte portrait, but the matte is computed
    per frame: alpha from green dominance (feathered), despill, and
@@ -338,7 +305,7 @@ if(fine && !reduced){
   if(!ctx) return;
   /* canvas resolution: display size × dpr, clamped for perf */
   const dispW = fig.clientWidth || 440;
-  let W = Math.round(Math.min(512, Math.max(340, dispW * Math.min(devicePixelRatio||1, 1.4))));
+  let W = Math.round(Math.min(384, Math.max(300, dispW)));
   let H = Math.round(W * 16 / 9);
   cvs.width = W; cvs.height = H;
   /* bottom rows fade into the black page (torso bleed) */
