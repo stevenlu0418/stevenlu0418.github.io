@@ -670,3 +670,14 @@ img,video,canvas{max-width:100%}
 @media(max-width:820px){.num strong{font-size:clamp(19px,5vw,30px)}}
 @media(max-width:420px){.num strong{font-size:18px}}
 
+
+/* Lemonade interactive: acid trail, lemon slice, can label */
+.acid-drop{position:fixed;z-index:140;pointer-events:none;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e6ff8a,#b7e332 55%,rgba(183,227,50,0));transform:translate(-50%,-50%);animation:acid-fade .9s ease-out forwards}
+@keyframes acid-fade{to{opacity:0;transform:translate(-50%,-30%) scale(.3)}}
+.cat-head{position:relative}
+.cat-head::before{content:"";position:absolute;left:-6px;top:50%;width:34px;height:34px;margin-top:-17px;border:1.5px solid rgba(201,204,212,.55);border-radius:50%;pointer-events:none;transition:transform .6s cubic-bezier(.22,1,.36,1),border-color .3s;
+ background:conic-gradient(from 0deg,transparent 0 40deg,rgba(201,204,212,.5) 40deg 42deg,transparent 42deg 100deg,rgba(201,204,212,.5) 100deg 102deg,transparent 102deg 160deg,rgba(201,204,212,.5) 160deg 162deg,transparent 162deg 220deg,rgba(201,204,212,.5) 220deg 222deg,transparent 222deg 280deg,rgba(201,204,212,.5) 280deg 282deg,transparent 282deg 340deg,rgba(201,204,212,.5) 340deg 342deg,transparent 342deg)}
+.cat-head:hover::before{transform:rotate(90deg);border-color:#b7e332}
+.chip{transition:border-color .3s,color .3s}
+.chip:hover{border-color:#b7e332!important;color:#b7e332!important}
+@media(max-width:767px){.cat-head::before{display:none}}

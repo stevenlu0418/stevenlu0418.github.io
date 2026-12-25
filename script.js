@@ -589,3 +589,8 @@ document.querySelectorAll(".factory-phone").forEach(w=>{
   v.addEventListener("play",()=>w.classList.add("playing"));
   v.addEventListener("pause",()=>{ if(!v.ended) w.classList.remove("playing"); });
 });
+
+// Lemonade acid trail in hero
+(()=>{const hero=document.querySelector('.hero');if(!hero)return;let last=0;
+const drop=(x,y)=>{const now=Date.now();if(now-last<40)return;last=now;const d=document.createElement('i');d.className='acid-drop';const s=6+Math.random()*14;d.style.cssText=`left:${x}px;top:${y}px;width:${s}px;height:${s}px`;document.body.appendChild(d);setTimeout(()=>d.remove(),950)};
+hero.addEventListener('pointermove',e=>drop(e.clientX,e.clientY),{passive:true});})();
