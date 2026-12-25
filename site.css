@@ -691,3 +691,5 @@ img,video,canvas{max-width:100%}
 .num strong{background:linear-gradient(180deg,#fff,#c9ccd4 55%,#b7e332 140%);-webkit-background-clip:text;background-clip:text}
 .cat-head:hover .cat-name{color:#b7e332!important}
 .nav nav a:hover{color:#b7e332}
+@media(min-width:768px) and (max-width:1100px){.hero-name{font-size:clamp(42px,5vw,62px)}}
+@media(min-width:1101px){.hero-name{font-size:clamp(68px,5.9vw,112px)}}
