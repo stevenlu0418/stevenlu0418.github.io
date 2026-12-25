@@ -643,3 +643,5 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
 }
 
 .cursor{display:none!important}
+
+.factory-phone{position:relative}.factory-phone .film-play{border-radius:15px}.factory-phone.playing .film-play{opacity:0;pointer-events:none}

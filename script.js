@@ -581,3 +581,11 @@ if(!reduced){
 }
 
 })();
+
+/* factory film: metal play button, click only */
+document.querySelectorAll(".factory-phone").forEach(w=>{
+  const v=w.querySelector("video"), b=w.querySelector(".factory-play");
+  b.addEventListener("click",()=>{ v.controls=true; v.play(); });
+  v.addEventListener("play",()=>w.classList.add("playing"));
+  v.addEventListener("pause",()=>{ if(!v.ended) w.classList.remove("playing"); });
+});
