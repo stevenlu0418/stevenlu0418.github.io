@@ -35,7 +35,7 @@ const dict = {
     case3:"Som Marketing Coordinator drev jag salongens Instagram och TikTok från ax till limpa — planering, filmning, klippning — plus kampanjer, influencers och vägen från inlägg till bokning via Bokadirekt. Intäktsuppföljning i Excel avgjorde vad vi gjorde härnäst.",
     evanVidKick:"Evan Beauty Center & Evan Head Spa",evanVidTitle:"TikTok-videorna jag filmade & klippte — head spa-ritualer, ansiktsbehandlingar, salongsgolvet",
     evanVidBody:"Ett urval från @evanheadspa och @evanbeautycenter, 2024–25: varje video planerad, filmad och klippt av mig, från Sveriges första koreanska head spa till koreanska LED-ansiktsbehandlingar.",
-    evanCap1:"Head spa-ritual · 10,5 tn visningar",evanCap2:"Ångbåge head spa · 7,5 tn visningar",evanCap3:"Ren avslappning · 5,3 tn visningar",evanCap4:"Head spa för män · 3,3 tn visningar",evanCap5:"Head spa-behandling · 4,8 tn visningar",evanCap6:"Koreansk LED-ansiktsbehandling · 5,0 tn visningar",
+    evanCap1:"Head spa-ritual",evanCap2:"Ångbåge head spa",evanCap3:"Ren avslappning",evanCap4:"Head spa för män",evanCap5:"Head spa-behandling",evanCap6:"Koreansk LED-ansiktsbehandling",
     skokWhen:"UI/UX-studier",skokKick:"UX-forskning",skokTitle:"Skokloster slott — UX-forskning för en besöksupplevelse",
     skokBody:"Personas, empathy maps, kundresor och lo-fi- till hi-fi-prototyper för Skokloster slott, från mina UI/UX-studier — forskningsvanan jag fortfarande tar med till varje kampanj: se vad folk gör, designa sedan nästa steg.",
     yifangKick:"Grafisk design",yifangTitle:"YiFang — affischserie för ett frukttevarumärke",
@@ -457,7 +457,7 @@ if(film && filmFrame && filmPlay){
   film.addEventListener("ended",()=>filmFrame.classList.remove("playing"));
 }
 /* reels: muted loop only while on screen (saves data, keeps motion alive) */
-const reels = document.querySelectorAll("video.reel");
+const reels = document.querySelectorAll("video.reel:not(.click-play)");
 if(reels.length && !reduced){
   const rio = new IntersectionObserver(entries=>{
     entries.forEach(en=>{
