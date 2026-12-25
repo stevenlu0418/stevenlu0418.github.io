@@ -50,7 +50,7 @@ const dict = {
     sk4p:"Mandarin modersmål · Svenska tvåspråkig · Engelska flytande",
     expTitle:"Erfarenhet",expSub:"Marknadsföring först — med butiksgolv och färjedäck däremellan. Det märks i texterna.",
     skillTitle:"Verktygslåda",sk1:"Design & video",sk2:"Webb & e-handel",sk3:"Tillväxt & data",sk4:"Språk",
-    aboutBig:"Marknadsspecialist i Stockholm inom beauty, hälsa & wellness. Jag driver innehåll, e-handel och SEO/GEO på svenska, engelska och kinesiska marknader.",
+    aboutBig:"Marknadsspecialist i Stockholm inom beauty, hälsa & wellness. Jag driver innehåll, e-handel och SEO/GEO på europeiska och asiatiska marknader.",
     aboutSmall:"Kandidatexamen i IT, media & design. Jag skriver produktsidan, filmar videon, bygger butiken den landar i och kollar siffrorna efteråt — marknadsföring, design och frontend i ett samtal, inte tre överlämningar.",
     contactKicker:"Har du en roll eller ett projekt?",whichReal:"Vem är den riktiga?",
     whyLabel:"Varför",
