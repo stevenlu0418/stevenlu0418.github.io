@@ -8,7 +8,7 @@ const hasGsap = typeof gsap !== "undefined";
 const dict = {
   sv:{
     navWork:"Arbete",navExp:"Erfarenhet",navAbout:"Om mig",navContact:"Kontakt",
-    heroMeta:"Stockholm, Sverige — Marketing Specialist @ Plantamed AB",
+    heroMeta:"Stockholm, Sverige — Marketing Specialist",
     heroLede:"Hej, jag är Steven. Jag marknadsför svenska varumärken mot världen — och mot kinesiska målgrupper — på tre språk. Jag skriver sidan, filmar videon, designar kampanjen och bygger butiken den landar i. De flesta team delar det på tre personer. Jag har aldrig sett poängen.",
     heroCta1:"Se arbetet ↓",heroCap:"Steven Lu — UI/UX & marknadsföring",
     num1:"visningar på en video — Evan Beauty Center, planerad, filmad & klippt av mig",
