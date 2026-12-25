@@ -679,3 +679,5 @@ img,video,canvas{max-width:100%}
 /* Lemonade colour on existing type only */
 .hero-name .outline{-webkit-text-stroke:2px #b7e332}
 .hero-name .chrome{background:linear-gradient(180deg,#fff 0%,#d7dae0 38%,#8f96a3 52%,#e8ebef 66%,#b7e332 130%);-webkit-background-clip:text;background-clip:text}
+.sec-num,.cat.open .cat-year{color:#b7e332!important}
+.marquee span{color:transparent;-webkit-text-stroke:1px rgba(183,227,50,.55)}
