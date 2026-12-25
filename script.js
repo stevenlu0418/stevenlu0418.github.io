@@ -9,7 +9,7 @@ const dict = {
   sv:{
     navWork:"Arbete",navExp:"Erfarenhet",navAbout:"Om mig",navContact:"Kontakt",
     heroMeta:"Stockholm, Sverige — Marketing Specialist",
-    heroLede:"Hej, jag är Steven. Jag marknadsför svenska varumärken mot världen — och mot kinesiska målgrupper — på tre språk. Jag skriver sidan, filmar videon, designar kampanjen och bygger butiken den landar i. De flesta team delar det på tre personer. Jag har aldrig sett poängen.",
+    heroLede:"Hej, jag är Steven. Marknadsspecialist inom gränsöverskridande e-handel, digital tillväxt och innehåll, med erfarenhet från beauty-, hälso- och wellnessbranschen. Jag hanterar WordPress- och WooCommerce-webbplatser, produktinnehåll, SEO och GEO, marknadsplatsresearch, creator outreach och planering för sociala medier.",
     heroCta1:"Se arbetet ↓",heroCap:"Steven Lu — UI/UX & marknadsföring",
     num1t:"UI/UX",num1:"research, prototyper & bokningsflöden",
     num2t:"Marketing",num2:"innehåll, SEO/GEO, Meta Ads & e-handel",
