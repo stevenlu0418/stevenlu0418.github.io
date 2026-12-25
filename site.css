@@ -675,3 +675,7 @@ img,video,canvas{max-width:100%}
 .cat-head{overflow:visible}.cat-year{position:relative;z-index:2;white-space:nowrap}.cat-name{position:relative;z-index:1}
 .num{padding-right:18px}.num strong{font-size:clamp(20px,2.3vw,40px)}
 @media(min-width:901px){.cat-head{grid-template-columns:190px minmax(0,1fr) 56px}.cat-year{font-size:26px}}
+
+/* Lemonade colour on existing type only */
+.hero-name .outline{-webkit-text-stroke:2px #b7e332}
+.hero-name .chrome{background:linear-gradient(180deg,#fff 0%,#d7dae0 38%,#8f96a3 52%,#e8ebef 66%,#b7e332 130%);-webkit-background-clip:text;background-clip:text}
