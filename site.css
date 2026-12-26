@@ -707,3 +707,4 @@ img,video,canvas{max-width:100%}
 .hero-figure::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:repeating-linear-gradient(0deg,rgba(183,227,50,.18) 0 2px,transparent 2px 6px);transition:opacity .2s}
 .hero-figure.switching::after{opacity:1}
 .hero-name{font-family:'Orbitron',var(--display);letter-spacing:.02em}
+.hero-name .outline{color:transparent;-webkit-text-stroke:0;background:linear-gradient(180deg,#fff 0%,#d7dae0 38%,#8f96a3 52%,#e8ebef 66%,#b7e332 130%);-webkit-background-clip:text;background-clip:text}
