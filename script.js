@@ -104,7 +104,7 @@ const originals = {};
 document.querySelectorAll("[data-i18n]").forEach(el=>{ originals[el.dataset.i18n]=el.textContent; });
 
 /* scramble decode — the signature interaction */
-const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ0123456789/—";
+const GLYPHS = "アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789ABCDEF";
 function scramble(el, finalText){
   if(reduced){ el.textContent = finalText; if(el.tagName==="H2") el.dataset.text = finalText; return; }
   const len = finalText.length; let frame = 0;
@@ -116,8 +116,8 @@ function scramble(el, finalText){
     for(let i=reveal;i<len;i++){
       out += finalText[i]===" " ? " " : GLYPHS[Math.floor(Math.random()*GLYPHS.length)];
     }
-    el.textContent = out;
-    if(frame < total) requestAnimationFrame(tick); else { el.textContent = finalText; if(el.tagName==="H2") el.dataset.text = finalText; }
+    el.textContent = out; el.style.color="#b7e332"; el.style.textShadow="0 0 8px rgba(183,227,50,.7)";
+    if(frame < total) requestAnimationFrame(tick); else { el.textContent = finalText; el.style.color=""; el.style.textShadow=""; if(el.tagName==="H2") el.dataset.text = finalText; }
   })();
 }
 function setLang(lang){
