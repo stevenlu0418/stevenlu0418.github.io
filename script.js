@@ -108,7 +108,7 @@ const GLYPHS = "アイウエオカキクケコサシスセソタチツテトナ�
 function scramble(el, finalText){
   if(reduced){ el.textContent = finalText; if(el.tagName==="H2") el.dataset.text = finalText; return; }
   const len = finalText.length; let frame = 0;
-  const total = Math.min(28, 10 + len);
+  const total = Math.min(14, 6 + len/2);
   (function tick(){
     frame++;
     const reveal = Math.floor(len * frame / total);
@@ -126,7 +126,7 @@ function setLang(lang){
   document.querySelectorAll("[data-i18n]").forEach((el,i)=>{
     const key = el.dataset.i18n;
     const text = lang==="en" ? originals[key] : (dict[lang][key] || originals[key]);
-    if(text && text !== el.textContent) setTimeout(()=>scramble(el,text), i*35);
+    if(text && text !== el.textContent) setTimeout(()=>scramble(el,text), i*12);
   });
 }
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{ setLang(b.dataset.lang); }));
