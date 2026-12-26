@@ -702,3 +702,7 @@ img,video,canvas{max-width:100%}
 .contact-mail{color:#b7e332!important}
 .contact-mail .accent{color:#b7e332}
 .t-when{color:#b7e332!important}
+.hero-figure{transition:filter .45s}
+.hero-figure.switching{filter:contrast(1.4) saturate(.2) hue-rotate(40deg)}
+.hero-figure::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:repeating-linear-gradient(0deg,rgba(183,227,50,.18) 0 2px,transparent 2px 6px);transition:opacity .2s}
+.hero-figure.switching::after{opacity:1}

@@ -272,7 +272,7 @@ if(track && !reduced){
   function setMode(m){
     if(m === mode) return;
     mode = m;
-    fig.classList.toggle("mode-ae", m === "ae");
+    fig.classList.add("switching"); setTimeout(()=>{fig.classList.toggle("mode-ae", m === "ae"); setTimeout(()=>fig.classList.remove("switching"),450)},180);
     fig.setAttribute("aria-pressed", m === "ae" ? "true" : "false");
     document.querySelectorAll(".identity-switch button").forEach(b=>
       b.classList.toggle("active", b.dataset.mode === m));
