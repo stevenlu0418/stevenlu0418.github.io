@@ -708,3 +708,11 @@ img,video,canvas{max-width:100%}
 .hero-figure.switching::after{opacity:1}
 .hero-name{font-family:'Orbitron',var(--display);letter-spacing:.02em}
 .hero-name .outline{color:transparent;-webkit-text-stroke:0;background:linear-gradient(180deg,#fff 0%,#d7dae0 38%,#8f96a3 52%,#e8ebef 66%,#b7e332 130%);-webkit-background-clip:text;background-clip:text}
+.hero-name .line{position:relative}
+.hero-name .line::after{content:"";position:absolute;left:4%;right:8%;bottom:-26px;height:26px;pointer-events:none;
+ background:
+ radial-gradient(ellipse 5px 16px at 12% 0,#b7e332 60%,transparent 61%),
+ radial-gradient(ellipse 4px 22px at 38% 0,#c6f135 60%,transparent 61%),
+ radial-gradient(ellipse 6px 13px at 64% 0,#b7e332 60%,transparent 61%),
+ radial-gradient(ellipse 4px 19px at 88% 0,#d4ff4d 60%,transparent 61%);
+ filter:drop-shadow(0 0 6px rgba(183,227,50,.65))}
