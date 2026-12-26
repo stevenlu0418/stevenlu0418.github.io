@@ -732,3 +732,4 @@ img,video,canvas{max-width:100%}
 .pre-count{font-size:28px!important;color:#b7e332!important;font-weight:700}
 .pre-name{font-family:var(--display);color:inherit;text-shadow:none}
 .pre-count{color:var(--muted)!important;font-size:13px!important}
+.clone-track img{filter:none!important;opacity:1!important}
