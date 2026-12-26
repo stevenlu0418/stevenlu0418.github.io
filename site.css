@@ -726,3 +726,4 @@ img,video,canvas{max-width:100%}
 .pre-name{font-family:'Orbitron',sans-serif;color:#e8ebef;text-shadow:2px 0 0 #d8ff00,-2px 0 0 #d8ff00,0 2px 0 #d8ff00,0 -2px 0 #d8ff00}
 .pre-count{color:#b7e332!important}
 .pre-logo{width:min(86vw,720px);height:auto;display:block}
+.hero-figure{opacity:1!important;transform:none!important;visibility:visible!important}
