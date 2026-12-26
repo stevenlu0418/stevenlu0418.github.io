@@ -727,3 +727,5 @@ img,video,canvas{max-width:100%}
 .pre-count{color:#b7e332!important}
 .pre-logo{width:min(86vw,720px);height:auto;display:block}
 .hero-figure{opacity:1!important;transform:none!important;visibility:visible!important}
+.preloader{flex-direction:column;gap:18px}
+.pre-count{position:relative;z-index:2;display:block!important;opacity:1!important}
